@@ -15,6 +15,8 @@ public class ProductManager : MonoBehaviour
     // 发行平台前缀，为空表示不过滤（展示全部商品）；需要在 Start() 执行前由 UIController.ShowShopView 设置
     public string categoryFilter;
     private string[] limitProducts;
+    // 支持 App Store Offer Code 兑换的商品 ID，与 iOS Native Demo 保持一致；点击时可选择内购或兑换
+    private static readonly string[] RedeemableProductIds = { "w6", "w30", "w68", "w198" };
 
     void Start()
     {
@@ -75,6 +77,34 @@ public class ProductManager : MonoBehaviour
 
     public void OnOpenPurchaseView(PurchaseEvent evt)
     {
+#if UNITY_IOS
+        // 支持兑换的商品先选择购买方式，其他商品直接走普通内购
+        if (RedeemableProductIds.Contains(evt.productId))
+        {
+            ShowPurchaseTypeAlert(evt);
+            return;
+        }
+#endif
+        OpenNormalPurchaseView(evt);
+    }
+
+    // 选择购买方式：内购走普通内购流程，兑换创建兑换订单后拉起系统兑换页
+    // 当前系统不支持 App 内兑换时仅在弹窗中提示，兑换按钮仍可点击，用于验证 SDK 回调 FEATURE_UNAVAILABLE
+    private void ShowPurchaseTypeAlert(PurchaseEvent evt)
+    {
+        var message = $"商品：{evt.productId}";
+        if (!ComboSDK.IsFeatureAvailable(Feature.REDEEM_APP_STORE_OFFER_CODE))
+        {
+            message += "\n当前系统不支持 App 内兑换（需 iOS 16.3 及以上）";
+        }
+        UIController.Alert(UIAlertType.Singleton, "选择购买方式", message, "兑换", "内购",
+            () => OnPurchase(evt.productId, 1, redeemOfferCode: true),
+            () => OpenNormalPurchaseView(evt));
+    }
+
+    // 普通内购：支持选择商品数量时展示数量选择页，否则展示商品描述输入页
+    private void OpenNormalPurchaseView(PurchaseEvent evt)
+    {
         if(ComboSDK.IsFeatureAvailable(Feature.PRODUCT_QUANTITY))
         {
             ShowProductQuantityView(evt.productId, evt.productName, evt.productPrice, evt.productImg);
@@ -85,7 +115,8 @@ public class ProductManager : MonoBehaviour
         }
     }
 
-    public void OnPurchase(string productId, int quantity)
+    // redeemOfferCode 为 true 时创建 App Store Offer Code 兑换订单
+    public void OnPurchase(string productId, int quantity, bool redeemOfferCode = false)
     {
         if (string.IsNullOrEmpty(productId))
         {
@@ -107,8 +138,9 @@ public class ProductManager : MonoBehaviour
                         if (r.IsSuccess)
                         {
                             var result = r.Data;
-                            Toast.Show("购买完成：OrderId - " + result.orderId);
-                            Log.I("购买完成：OrderId - " + result.orderId);
+                            var operation = redeemOfferCode ? "兑换完成" : "购买完成";
+                            Toast.Show(operation + "：OrderId - " + result.orderId);
+                            Log.I(operation + "：OrderId - " + result.orderId);
                             if(productId.Contains("limit_"))
                             {
                                 PurchaseSuccessEvent.Invoke(new PurchaseSuccessEvent { productId = productId });
@@ -129,10 +161,16 @@ public class ProductManager : MonoBehaviour
                                 Toast.Show(err.Message);
                                 Log.I("支付状态未知：" + err.DetailMessage);
                             }
+                            else if(err.Code == ErrorCode.FeatureUnavailable)
+                            {
+                                Toast.Show(err.Message);
+                                Log.I("功能不可用：" + err.DetailMessage);
+                            }
                             else
                             {
-                                Toast.Show("购买失败：" + err.Message);
-                                Log.E("购买失败：" + err.DetailMessage);
+                                var operation = redeemOfferCode ? "兑换失败：" : "购买失败：";
+                                Toast.Show(operation + err.Message);
+                                Log.E(operation + err.DetailMessage);
                             }
                         }
                     }
@@ -141,7 +179,8 @@ public class ProductManager : MonoBehaviour
             () =>
             {
                 UIController.HideLoading();
-            }
+            },
+            redeemOfferCode
         );
     }
 
