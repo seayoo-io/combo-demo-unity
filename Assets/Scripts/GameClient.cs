@@ -38,6 +38,18 @@ public class CreateOrderRequest : Serializable
     public string platform;
     [JsonProperty("quantity")]
     public int quantity;
+    // 订单扩展信息，仅兑换订单传入，普通订单不序列化该字段
+    [JsonProperty("meta", NullValueHandling = NullValueHandling.Ignore)]
+    public CreateOrderMeta meta;
+}
+
+// 创建订单的扩展信息
+[System.Serializable]
+public class CreateOrderMeta : Serializable
+{
+    // 是否为 App Store Offer Code 兑换订单
+    [JsonProperty("redeem_app_store_offer_code")]
+    public bool redeemAppStoreOfferCode;
 }
 
 [System.Serializable]
@@ -394,7 +406,8 @@ public static class GameClient
     }
 
     // 创建订单
-    public static void CreateOrder(string productId, int quantity, Action<string> onOrderToken, Action onError)
+    // redeemOfferCode 为 true 时创建 App Store Offer Code 兑换订单，在 meta 中声明 redeem_app_store_offer_code
+    public static void CreateOrder(string productId, int quantity, Action<string> onOrderToken, Action onError, bool redeemOfferCode = false)
     {
         if (string.IsNullOrEmpty(session))
         {
@@ -408,6 +421,7 @@ public static class GameClient
             body = new CreateOrderRequest { 
                 productId = productId,
                 quantity = quantity,
+                meta = redeemOfferCode ? new CreateOrderMeta { redeemAppStoreOfferCode = true } : null,
 #if UNITY_STANDALONE
                 platform = "windows",
 #elif UNITY_ANDROID
