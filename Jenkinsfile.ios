@@ -117,7 +117,7 @@ def getDemoEndpoint() {
 pipeline {
     agent {
         node {
-            label 'combo-demo:ios-xcode27'
+            label 'combo-demo:ios'
         }
     }
     options {
