@@ -28,9 +28,7 @@ public class DemoIOSPostBuild : IPostprocessBuildWithReport
 
     private static readonly string ComboSDKDirectory = "ComboSDK";
 
-    // 需要移植 UIScene 的 Unity 版本前缀（移植文件基于 2022.3.62f3c1 的 Trampoline 修改）
-    private static readonly string UISceneBackportUnityVersionPrefix = "2022.3.";
-    // 相对 Unity 工程根目录，移植文件平铺存放
+    // UIScene 移植文件目录（基于 2022.3.62f3c1 的 Trampoline 修改，不区分 Unity 版本），相对 Unity 工程根目录，移植文件平铺存放
     private static readonly string UISceneBackportDirectory = "UISceneBackport";
     // 移植文件在导出的 Xcode 工程中的路径，源文件按文件名从 UISceneBackportDirectory 中获取
     private static readonly string[] UISceneBackportFiles =
@@ -61,15 +59,15 @@ public class DemoIOSPostBuild : IPostprocessBuildWithReport
             // Build Setting
             SetBuildProperty(pbxProject, unityMainTargetGuid);
 
-            // UIScene Backport
-            bool uiSceneBackportEnabled = Application.unityVersion.StartsWith(UISceneBackportUnityVersionPrefix) && !IsUISceneSupportedByEngine();
+            // UIScene Backport：引擎模板未包含 UnityScene 时移植
+            bool uiSceneBackportEnabled = !IsUISceneSupportedByEngine();
             if (uiSceneBackportEnabled)
             {
                 ApplyUISceneBackport(report.summary.outputPath, pbxProject, unityFrameworkTargetGuid);
             }
             else
             {
-                Debug.Log($"[Demo] Skip UIScene backport, unityVersion: {Application.unityVersion}");
+                Debug.Log($"[Demo] Skip UIScene backport, engine already supports UIScene, unityVersion: {Application.unityVersion}");
             }
 
             pbxProject.WriteToFile(projectPath);
