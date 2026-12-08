@@ -161,7 +161,7 @@ pipeline {
             description: 'When checked, will clean workspace.')
     }
     environment {
-        UNITY_ROOT = getUnityRoot('2021.3.45f1')
+        UNITY_ROOT = getUnityRoot('2022.3.62f3')
         BUILD_DIR = "${env.WORKSPACE}/build"
         IOS_IPA = artifactName(name: "combo-demo", extension: "ipa")
         UNITY_SDK_PATH = "${env.WORKSPACE}/Packages"
@@ -169,26 +169,6 @@ pipeline {
         COMBOSDK_GAME_ID = "${params.GAME_ID}"
     }
     stages {
-        // 临时诊断：列出打包机上已安装的 Unity 版本及 Xcode 版本，确认环境后删除
-        stage('Check Unity Installations') {
-            steps {
-                sh '''
-                    echo "== hostname: $(hostname)"
-                    echo "== 当前配置的 Unity 路径: ${UNITY_ROOT}"
-                    if [ -x "${UNITY_ROOT}" ]; then echo "已安装"; else echo "未安装"; fi
-                    for dir in /Applications/Unity /Applications/Unity/Hub/Editor "$HOME/Applications/Unity/Hub/Editor"; do
-                        echo "== ${dir}"
-                        ls -1 "${dir}" 2>/dev/null || echo "(目录不存在)"
-                    done
-                    echo "== 查找所有 Unity.app 及其版本"
-                    find /Applications "$HOME/Applications" -maxdepth 6 -name Unity.app -type d 2>/dev/null | while read -r app; do
-                        echo "${app} -> $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "${app}/Contents/Info.plist" 2>/dev/null)"
-                    done
-                    echo "== Xcode"
-                    xcodebuild -version || true
-                '''
-            }
-        }
         stage('Clean and Setup') {
             steps {
                 script {
