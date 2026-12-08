@@ -112,6 +112,9 @@
     if (url == nil || url.absoluteString == nil)
         return;
 
+    // [UIScene backport] UnitySetAbsoluteURL requires minimal engine init (accesses PlayerSettings),
+    // the URL may arrive before unity is started (e.g. while EULA is shown), no-op if already initialized
+    [GetAppController() initUnityApplicationNoGraphics];
     UnitySetAbsoluteURL(url.absoluteString.UTF8String);
 
     NSMutableDictionary<NSString*, id>* notifData = [NSMutableDictionary dictionaryWithCapacity: 3];
