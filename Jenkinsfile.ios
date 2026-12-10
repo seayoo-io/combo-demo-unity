@@ -117,7 +117,7 @@ def getDemoEndpoint() {
 pipeline {
     agent {
         node {
-            label 'combo-demo:ios'
+            label 'combo-demo:ios-xcode27'
         }
     }
     options {
@@ -161,7 +161,7 @@ pipeline {
             description: 'When checked, will clean workspace.')
     }
     environment {
-        UNITY_ROOT = getUnityRoot('2021.3.45f1')
+        UNITY_ROOT = getUnityRoot('2022.3.62f3')
         BUILD_DIR = "${env.WORKSPACE}/build"
         IOS_IPA = artifactName(name: "combo-demo", extension: "ipa")
         UNITY_SDK_PATH = "${env.WORKSPACE}/Packages"
