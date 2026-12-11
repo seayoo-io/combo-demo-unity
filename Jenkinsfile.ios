@@ -156,6 +156,9 @@ pipeline {
             trim: true)
         choice(name: 'SKIP_EXPORT', choices: ['NO', 'AUTO', 'YES'], description: '是否跳过 Export Project stage ')
         choice(name: 'SCREEN_ORIENTATION', choices: ['Landscape', 'Portrait'], description: '设置 Demo 横屏幕方向: 横屏/竖屏')
+        booleanParam(name: 'UISCENE_BACKPORT',
+            defaultValue: true,
+            description: '是否兼容 UIScene（iOS 27 SDK 要求）：勾选时，引擎未内置 UnityScene 则由 PostBuild 移植 UIScene 适配；取消勾选则不执行该适配逻辑')
         booleanParam(name: 'CLEAN_WS',
             defaultValue: false,
             description: 'When checked, will clean workspace.')
@@ -245,6 +248,7 @@ pipeline {
                 CHECK_UPDATE = "${params.CHECK_UPDATE}"
                 COMBOSDK_ENDPOINT = getEndpoint()
                 SCREEN_ORIENTATION = "${params.SCREEN_ORIENTATION}"
+                ENABLE_UISCENE_BACKPORT = "${params.UISCENE_BACKPORT}"
             }
             steps {
                 script {

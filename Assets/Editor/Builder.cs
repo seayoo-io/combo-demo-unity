@@ -65,6 +65,12 @@ public class Builder : EditorWindow
             set => EditorPrefs.SetString("BUILD_KEY", value);
         }
 
+        // iOS 构建是否兼容 UIScene：开启时 DemoIOSPostBuild 对未内置 UnityScene 的引擎执行 UIScene 移植，默认开启
+        public static bool UISceneBackportEnabled {
+            get => EditorPrefs.GetBool("ENABLE_UISCENE_BACKPORT", true);
+            set => EditorPrefs.SetBool("ENABLE_UISCENE_BACKPORT", value);
+        }
+
         public static string exportPath = "outputs/android";
         public static string bundleVersion = "1.0.0";
     }
@@ -324,6 +330,11 @@ public class Builder : EditorWindow
             }
             EditorGUILayout.EndHorizontal();
 
+            GlobalProps.UISceneBackportEnabled = EditorGUILayout.Toggle(
+                new GUIContent("兼容 UIScene", "开启后，引擎未内置 UnityScene 时由 PostBuild 移植 UIScene 适配（iOS 27 SDK 要求）；关闭后不执行该适配逻辑"),
+                GlobalProps.UISceneBackportEnabled
+            );
+
             EditorGUILayout.Space();
         }
 
@@ -341,6 +352,8 @@ public class Builder : EditorWindow
             Environment.SetEnvironmentVariable("EXPORT_PATH", GlobalProps.exportPath);
             Environment.SetEnvironmentVariable("COMBO_SDK_PATH", GlobalProps.IOSComboSDK);
             Environment.SetEnvironmentVariable("COMBOSDK_BUILD_KEY", GlobalProps.BuildKey);
+            Environment.SetEnvironmentVariable("ENABLE_UISCENE_BACKPORT", GlobalProps.UISceneBackportEnabled ? "true" : "false");
+            UnityEngine.Debug.Log($"[Demo] ENABLE_UISCENE_BACKPORT = {GlobalProps.UISceneBackportEnabled}");
             UpdateComboSDKSettings();
 
             switch (GUIProps.selectedPlatform)
