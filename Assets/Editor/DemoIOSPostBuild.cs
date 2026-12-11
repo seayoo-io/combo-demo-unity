@@ -14,6 +14,8 @@ public class DemoIOSPostBuild : IPostprocessBuildWithReport
         public static string Provision => System.Environment.GetEnvironmentVariable("PROVISIONING_PROFILE_SPECIFIER") ?? "combo_dev_provision";
         public static string DevelopmentTeam => System.Environment.GetEnvironmentVariable("DEVELOPMENT_TEAM") ?? "3PMCL4FRNT";
         public static string GameId => System.Environment.GetEnvironmentVariable("COMBOSDK_GAME_ID") ?? "demo";
+        // 是否兼容 UIScene（执行 UIScene 移植适配），未设置时默认兼容，仅为 "false" 时关闭
+        public static bool UISceneBackportEnabled => !string.Equals(System.Environment.GetEnvironmentVariable("ENABLE_UISCENE_BACKPORT"), "false", System.StringComparison.OrdinalIgnoreCase);
     }
 
     public int callbackOrder { get { return 1; } }
@@ -63,15 +65,20 @@ public class DemoIOSPostBuild : IPostprocessBuildWithReport
             // Build Setting
             SetBuildProperty(pbxProject, unityMainTargetGuid);
 
-            // UIScene Backport：引擎模板未包含 UnityScene 时移植
-            bool uiSceneBackportEnabled = !IsUISceneSupportedByEngine();
-            if (uiSceneBackportEnabled)
+            // UIScene Backport：开启兼容且引擎模板未包含 UnityScene 时移植
+            bool uiSceneBackportEnabled = false;
+            if (!BuildArguments.UISceneBackportEnabled)
             {
-                ApplyUISceneBackport(report.summary.outputPath, pbxProject, unityFrameworkTargetGuid);
+                Debug.Log($"[Demo] Skip UIScene backport, disabled by ENABLE_UISCENE_BACKPORT, unityVersion: {Application.unityVersion}");
+            }
+            else if (IsUISceneSupportedByEngine())
+            {
+                Debug.Log($"[Demo] Skip UIScene backport, engine already supports UIScene, unityVersion: {Application.unityVersion}");
             }
             else
             {
-                Debug.Log($"[Demo] Skip UIScene backport, engine already supports UIScene, unityVersion: {Application.unityVersion}");
+                uiSceneBackportEnabled = true;
+                ApplyUISceneBackport(report.summary.outputPath, pbxProject, unityFrameworkTargetGuid);
             }
 
             pbxProject.WriteToFile(projectPath);
