@@ -31,11 +31,11 @@ public class DemoIOSPostBuild : IPostprocessBuildWithReport
     private static readonly string ComboSDKDirectory = "ComboSDK";
 
     // UIScene 移植文件目录，相对 Unity 工程根目录，移植文件平铺存放
-    // 底稿版本：Unity 2022.3.62f3c1 的 iOS Trampoline，在其基础上迁移了 2022.3.72f1 的 UIScene 实现（改动处标注 [UIScene backport from 2022.3.72f1]）
+    // 底稿版本：Unity 2022.3.62f3 的 iOS Trampoline，在其基础上迁移了 2022.3.72f1 的 UIScene 实现（改动处标注 [UIScene backport from 2022.3.72f1]）
     // 构建时整份覆盖导出工程中的同名文件，引擎接口需与底稿版本一致；Unity 版本与底稿不一致时，需以该版本的原版 Trampoline 为底稿重新迁移
     private static readonly string UISceneBackportDirectory = "UISceneBackport";
     // 移植文件底稿的 Unity 版本，用于构建日志中与当前 Unity 版本对照
-    private static readonly string UISceneBackportBaseUnityVersion = "2022.3.62f3c1";
+    private static readonly string UISceneBackportBaseUnityVersion = "2022.3.62f3";
     // 移植文件在导出的 Xcode 工程中的路径，源文件按文件名从 UISceneBackportDirectory 中获取
     private static readonly string[] UISceneBackportFiles =
     {
