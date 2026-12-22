@@ -1,4 +1,5 @@
 ﻿using Combo;
+using ComboDemo.TowerDefense;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -34,6 +35,7 @@ public class Game : MonoBehaviour
         roleImage.sprite = sprite;
         CheckAnnouncements(role.roleId, role.roleLevel);
         SetupBtnStatus();
+        TowerDefenseEntry.Install(leftControlPanel.parent);
     }
 
     void OnDestroy()
