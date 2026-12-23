@@ -1,0 +1,443 @@
+{
+  "source": "https://www.wlxq.cn/#top",
+  "heroes": [
+    {
+      "index": 0,
+      "name": "白蛇",
+      "role": "毒系",
+      "skills": [
+        "Heroes/hero_00_skill_0.png",
+        "Heroes/hero_00_skill_1.png",
+        "Heroes/hero_00_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_00_portrait.png",
+      "art": "Heroes/hero_00_art.png"
+    },
+    {
+      "index": 1,
+      "name": "洛姬",
+      "role": "辅助",
+      "skills": [
+        "Heroes/hero_01_skill_0.png",
+        "Heroes/hero_01_skill_1.png",
+        "Heroes/hero_01_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_01_portrait.png",
+      "art": "Heroes/hero_01_art.png"
+    },
+    {
+      "index": 2,
+      "name": "雷神",
+      "role": "法师",
+      "skills": [
+        "Heroes/hero_02_skill_0.png",
+        "Heroes/hero_02_skill_1.png",
+        "Heroes/hero_02_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_02_portrait.png",
+      "art": "Heroes/hero_02_art.png"
+    },
+    {
+      "index": 3,
+      "name": "死亡骑士",
+      "role": "召唤",
+      "skills": [
+        "Heroes/hero_03_skill_0.png",
+        "Heroes/hero_03_skill_1.png",
+        "Heroes/hero_03_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_03_portrait.png",
+      "art": "Heroes/hero_03_art.png"
+    },
+    {
+      "index": 4,
+      "name": "孙悟空",
+      "role": "战士",
+      "skills": [
+        "Heroes/hero_04_skill_0.png",
+        "Heroes/hero_04_skill_1.png",
+        "Heroes/hero_04_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_04_portrait.png",
+      "art": "Heroes/hero_04_art.png"
+    },
+    {
+      "index": 5,
+      "name": "帝斯拉",
+      "role": "法师",
+      "skills": [
+        "Heroes/hero_05_skill_0.png",
+        "Heroes/hero_05_skill_1.png",
+        "Heroes/hero_05_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_05_portrait.png",
+      "art": "Heroes/hero_05_art.png"
+    },
+    {
+      "index": 6,
+      "name": "妲己",
+      "role": "控制",
+      "skills": [
+        "Heroes/hero_06_skill_0.png",
+        "Heroes/hero_06_skill_1.png",
+        "Heroes/hero_06_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_06_portrait.png",
+      "art": "Heroes/hero_06_art.png"
+    },
+    {
+      "index": 7,
+      "name": "毒液",
+      "role": "毒系",
+      "skills": [
+        "Heroes/hero_07_skill_0.png",
+        "Heroes/hero_07_skill_1.png",
+        "Heroes/hero_07_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_07_portrait.png",
+      "art": "Heroes/hero_07_art.png"
+    },
+    {
+      "index": 8,
+      "name": "剑仙",
+      "role": "射手",
+      "skills": [
+        "Heroes/hero_08_skill_0.png",
+        "Heroes/hero_08_skill_1.png",
+        "Heroes/hero_08_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_08_portrait.png",
+      "art": "Heroes/hero_08_art.png"
+    },
+    {
+      "index": 9,
+      "name": "天使",
+      "role": "辅助",
+      "skills": [
+        "Heroes/hero_09_skill_0.png",
+        "Heroes/hero_09_skill_1.png",
+        "Heroes/hero_09_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_09_portrait.png",
+      "art": "Heroes/hero_09_art.png"
+    },
+    {
+      "index": 10,
+      "name": "黑百合",
+      "role": "毒系",
+      "skills": [
+        "Heroes/hero_10_skill_0.png",
+        "Heroes/hero_10_skill_1.png",
+        "Heroes/hero_10_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_10_portrait.png",
+      "art": "Heroes/hero_10_art.png"
+    },
+    {
+      "index": 11,
+      "name": "哪吒",
+      "role": "战士",
+      "skills": [
+        "Heroes/hero_11_skill_0.png",
+        "Heroes/hero_11_skill_1.png",
+        "Heroes/hero_11_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_11_portrait.png",
+      "art": "Heroes/hero_11_art.png"
+    },
+    {
+      "index": 12,
+      "name": "钢铁汪",
+      "role": "射手",
+      "skills": [
+        "Heroes/hero_12_skill_0.png",
+        "Heroes/hero_12_skill_1.png",
+        "Heroes/hero_12_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_12_portrait.png",
+      "art": "Heroes/hero_12_art.png"
+    },
+    {
+      "index": 13,
+      "name": "暴风",
+      "role": "法师",
+      "skills": [
+        "Heroes/hero_13_skill_0.png",
+        "Heroes/hero_13_skill_1.png",
+        "Heroes/hero_13_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_13_portrait.png",
+      "art": "Heroes/hero_13_art.png"
+    },
+    {
+      "index": 14,
+      "name": "雪姬",
+      "role": "控制",
+      "skills": [
+        "Heroes/hero_14_skill_0.png",
+        "Heroes/hero_14_skill_1.png",
+        "Heroes/hero_14_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_14_portrait.png",
+      "art": "Heroes/hero_14_art.png"
+    },
+    {
+      "index": 15,
+      "name": "赵云",
+      "role": "战士",
+      "skills": [
+        "Heroes/hero_15_skill_0.png",
+        "Heroes/hero_15_skill_1.png",
+        "Heroes/hero_15_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_15_portrait.png",
+      "art": "Heroes/hero_15_art.png"
+    },
+    {
+      "index": 16,
+      "name": "海王",
+      "role": "召唤",
+      "skills": [
+        "Heroes/hero_16_skill_0.png",
+        "Heroes/hero_16_skill_1.png",
+        "Heroes/hero_16_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_16_portrait.png",
+      "art": "Heroes/hero_16_art.png"
+    },
+    {
+      "index": 17,
+      "name": "剑圣",
+      "role": "战士",
+      "skills": [
+        "Heroes/hero_17_skill_0.png",
+        "Heroes/hero_17_skill_1.png",
+        "Heroes/hero_17_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_17_portrait.png",
+      "art": "Heroes/hero_17_art.png"
+    },
+    {
+      "index": 18,
+      "name": "安妮",
+      "role": "召唤",
+      "skills": [
+        "Heroes/hero_18_skill_0.png",
+        "Heroes/hero_18_skill_1.png",
+        "Heroes/hero_18_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_18_portrait.png",
+      "art": "Heroes/hero_18_art.png"
+    },
+    {
+      "index": 19,
+      "name": "河掌柜",
+      "role": "毒系",
+      "skills": [
+        "Heroes/hero_19_skill_0.png",
+        "Heroes/hero_19_skill_1.png",
+        "Heroes/hero_19_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_19_portrait.png",
+      "art": "Heroes/hero_19_art.png"
+    },
+    {
+      "index": 20,
+      "name": "火箭",
+      "role": "射手",
+      "skills": [
+        "Heroes/hero_20_skill_0.png",
+        "Heroes/hero_20_skill_1.png",
+        "Heroes/hero_20_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_20_portrait.png",
+      "art": "Heroes/hero_20_art.png"
+    },
+    {
+      "index": 21,
+      "name": "美人鱼",
+      "role": "辅助",
+      "skills": [
+        "Heroes/hero_21_skill_0.png",
+        "Heroes/hero_21_skill_1.png",
+        "Heroes/hero_21_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_21_portrait.png",
+      "art": "Heroes/hero_21_art.png"
+    },
+    {
+      "index": 22,
+      "name": "闪电之子",
+      "role": "法师",
+      "skills": [
+        "Heroes/hero_22_skill_0.png",
+        "Heroes/hero_22_skill_1.png",
+        "Heroes/hero_22_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_22_portrait.png",
+      "art": "Heroes/hero_22_art.png"
+    },
+    {
+      "index": 23,
+      "name": "火焰法师",
+      "role": "法师",
+      "skills": [
+        "Heroes/hero_23_skill_0.png",
+        "Heroes/hero_23_skill_1.png",
+        "Heroes/hero_23_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_23_portrait.png",
+      "art": "Heroes/hero_23_art.png"
+    },
+    {
+      "index": 24,
+      "name": "骑士",
+      "role": "战士",
+      "skills": [
+        "Heroes/hero_24_skill_0.png",
+        "Heroes/hero_24_skill_1.png",
+        "Heroes/hero_24_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_24_portrait.png",
+      "art": "Heroes/hero_24_art.png"
+    },
+    {
+      "index": 25,
+      "name": "蘑菇头",
+      "role": "毒系",
+      "skills": [
+        "Heroes/hero_25_skill_0.png",
+        "Heroes/hero_25_skill_1.png",
+        "Heroes/hero_25_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_25_portrait.png",
+      "art": "Heroes/hero_25_art.png"
+    },
+    {
+      "index": 26,
+      "name": "地鼠",
+      "role": "控制",
+      "skills": [
+        "Heroes/hero_26_skill_0.png",
+        "Heroes/hero_26_skill_1.png",
+        "Heroes/hero_26_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_26_portrait.png",
+      "art": "Heroes/hero_26_art.png"
+    },
+    {
+      "index": 27,
+      "name": "卡卡",
+      "role": "战士",
+      "skills": [
+        "Heroes/hero_27_skill_0.png",
+        "Heroes/hero_27_skill_1.png",
+        "Heroes/hero_27_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_27_portrait.png",
+      "art": "Heroes/hero_27_art.png"
+    },
+    {
+      "index": 28,
+      "name": "小炮",
+      "role": "法师",
+      "skills": [
+        "Heroes/hero_28_skill_0.png",
+        "Heroes/hero_28_skill_1.png",
+        "Heroes/hero_28_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_28_portrait.png",
+      "art": "Heroes/hero_28_art.png"
+    },
+    {
+      "index": 29,
+      "name": "游侠",
+      "role": "射手",
+      "skills": [
+        "Heroes/hero_29_skill_0.png",
+        "Heroes/hero_29_skill_1.png",
+        "Heroes/hero_29_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_29_portrait.png",
+      "art": "Heroes/hero_29_art.png"
+    },
+    {
+      "index": 30,
+      "name": "冰法师",
+      "role": "控制",
+      "skills": [
+        "Heroes/hero_30_skill_0.png",
+        "Heroes/hero_30_skill_1.png",
+        "Heroes/hero_30_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_30_portrait.png",
+      "art": "Heroes/hero_30_art.png"
+    },
+    {
+      "index": 31,
+      "name": "雅典娜",
+      "role": "辅助",
+      "skills": [
+        "Heroes/hero_31_skill_0.png",
+        "Heroes/hero_31_skill_1.png",
+        "Heroes/hero_31_skill_2.png"
+      ],
+      "portrait": "Heroes/hero_31_portrait.png",
+      "art": "Heroes/hero_31_art.png"
+    }
+  ],
+  "backgrounds": [
+    {
+      "name": "home",
+      "file": "Backgrounds/home.jpg",
+      "source": "https://uploadspt.chuangyuejoy.com/upload/2026/0323/177427256869c14038d0d7f.jpg"
+    },
+    {
+      "name": "hero_gallery",
+      "file": "Backgrounds/hero_gallery.jpg",
+      "source": "https://assets-pt.chuangyuejoy.com/express/web/img/role_img_bg.5d4a3a6.jpg"
+    },
+    {
+      "name": "feature",
+      "file": "Backgrounds/feature.jpg",
+      "source": "https://assets-pt.chuangyuejoy.com/express/web/img/feature_bg.a5c640b.jpg"
+    },
+    {
+      "name": "news",
+      "file": "Backgrounds/news.jpg",
+      "source": "https://assets-pt.chuangyuejoy.com/express/web/img/news_bg.34f6f7b.jpg"
+    }
+  ],
+  "features": [
+    {
+      "name": "1",
+      "file": "Features/feature_01.jpg",
+      "source": "https://uploadspt.chuangyuejoy.com/upload/2026/0930/53d953ea-9d21-461a-bae3-85f71ea27e04.jpg"
+    },
+    {
+      "name": "2",
+      "file": "Features/feature_02.jpg",
+      "source": "https://uploadspt.chuangyuejoy.com/upload/2026/0930/dc0a9ab0-ff39-40e8-97c6-acd7bcdb49fa.jpg"
+    },
+    {
+      "name": "3",
+      "file": "Features/feature_03.jpg",
+      "source": "https://uploadspt.chuangyuejoy.com/upload/2026/0930/57d96b39-c26e-4432-ac32-a1f50f55eef5.jpg"
+    },
+    {
+      "name": "4",
+      "file": "Features/feature_04.jpg",
+      "source": "https://uploadspt.chuangyuejoy.com/upload/2026/0930/b14ca218-5be1-4cd9-8d0b-cef9fd6764f3.jpg"
+    },
+    {
+      "name": "5",
+      "file": "Features/feature_05.jpg",
+      "source": "https://uploadspt.chuangyuejoy.com/upload/2026/0930/f6d37aa3-7be6-4b37-810e-b0ea2a3c889e.jpg"
+    },
+    {
+      "name": "6",
+      "file": "Features/feature_06.jpg",
+      "source": "https://uploadspt.chuangyuejoy.com/upload/2026/0930/b29ba8df-e04f-4c64-9791-da5ec90f5048.jpg"
+    }
+  ]
+}

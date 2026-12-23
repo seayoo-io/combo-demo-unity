@@ -53,7 +53,8 @@ namespace ComboDemo.TowerDefense
         public float SkillCooldown { get; private set; }
 
         public HeroDefinition(string id, string name, HeroRole role, string skillName,
-            string skillDescription, float baseDamage, float attackInterval, float range, float skillCooldown)
+            string skillDescription, float baseDamage, float attackInterval, float range, float skillCooldown,
+            int artIndex = -1)
         {
             Id = id;
             Name = name;
@@ -64,7 +65,10 @@ namespace ComboDemo.TowerDefense
             AttackInterval = attackInterval;
             Range = range;
             SkillCooldown = skillCooldown;
+            ArtIndex = artIndex;
         }
+
+        public int ArtIndex { get; private set; }
     }
 
     public sealed class HeroUnit
@@ -263,7 +267,7 @@ namespace ComboDemo.TowerDefense
                     break;
             }
             Items.Add(new HeroDefinition(name, name, role, skillName, description,
-                damage, interval, range, cooldown));
+                damage, interval, range, cooldown, Items.Count));
         }
     }
 
@@ -288,6 +292,11 @@ namespace ComboDemo.TowerDefense
 
         public event Action<string> Message;
         public event Action Changed;
+        public event Action<HeroUnit, EnemyUnit> AttackPerformed;
+        public event Action<HeroUnit> SkillPerformed;
+        public event Action<HeroUnit> HeroSummoned;
+        public event Action<HeroUnit> HeroMerged;
+        public event Action<int> EnemyLeaked;
 
         public BattleState State { get; private set; }
         public float Elapsed { get; private set; }
@@ -356,6 +365,18 @@ namespace ComboDemo.TowerDefense
 
         public bool TrySummon(out HeroUnit summoned, out string error)
         {
+            var slot = FirstEmptySlot();
+            if (slot < 0)
+            {
+                summoned = null;
+                error = "阵地已满，请先合成或出售英雄。";
+                return false;
+            }
+            return TrySummonAt(slot, out summoned, out error);
+        }
+
+        public bool TrySummonAt(int slot, out HeroUnit summoned, out string error)
+        {
             summoned = null;
             error = null;
             if (State != BattleState.Running)
@@ -363,10 +384,9 @@ namespace ComboDemo.TowerDefense
                 error = "请先开始战斗。";
                 return false;
             }
-            var slot = FirstEmptySlot();
-            if (slot < 0)
+            if (slot < 0 || slot >= SlotCount || HeroAt(slot) != null)
             {
-                error = "阵地已满，请先合成或出售英雄。";
+                error = "该位置无法召唤英雄。";
                 return false;
             }
             var cost = SummonCost;
@@ -383,6 +403,9 @@ namespace ComboDemo.TowerDefense
             summoned = new HeroUnit(nextHeroId++, definition, 1, trait, slot);
             heroes.Add(summoned);
             Say("召唤 " + summoned.Definition.Name + "，天赋「" + TraitName(trait) + "」");
+            var summonedHandler = HeroSummoned;
+            if (summonedHandler != null)
+                summonedHandler(summoned);
             NotifyChanged();
             return true;
         }
@@ -429,6 +452,9 @@ namespace ComboDemo.TowerDefense
             target.AttackTimer = 0f;
             heroes.Remove(source);
             Say(target.Definition.Name + " 合成至 " + target.Star + " 星，伤害大幅提升！");
+            var mergedHandler = HeroMerged;
+            if (mergedHandler != null)
+                mergedHandler(target);
             NotifyChanged();
             return true;
         }
@@ -533,6 +559,9 @@ namespace ComboDemo.TowerDefense
                     break;
             }
             Say(hero.Definition.Name + " 释放「" + hero.Definition.SkillName + "」！");
+            var skillHandler = SkillPerformed;
+            if (skillHandler != null)
+                skillHandler(hero);
             RemoveDeadAndReward();
             NotifyChanged();
             return true;
@@ -714,6 +743,10 @@ namespace ComboDemo.TowerDefense
             {
                 target.SlowTimer = Math.Max(target.SlowTimer, 1f);
             }
+
+            var attackHandler = AttackPerformed;
+            if (attackHandler != null)
+                attackHandler(hero, target);
         }
 
         private void UpdateEnemies(float dt)
@@ -748,6 +781,9 @@ namespace ComboDemo.TowerDefense
                 BaseHealth -= enemy.BaseDamage;
                 Say((enemy.Kind == EnemyKind.Boss ? "深渊领主" : "敌人") + " 突破防线，基地 -" + enemy.BaseDamage + "。");
                 enemies.RemoveAt(i);
+                var leakedHandler = EnemyLeaked;
+                if (leakedHandler != null)
+                    leakedHandler(enemy.Lane);
                 if (BaseHealth <= 0)
                     break;
             }

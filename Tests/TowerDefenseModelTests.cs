@@ -60,6 +60,18 @@ internal static class TowerDefenseModelTests
         Check(a.Definition.Id == b.Definition.Id && a.Trait == b.Trait, "Same seed must produce same summon");
         Check(a.Slot == 0 && first.Gold == 110 && first.SummonCount == 1, "Summon cost or slot is wrong");
         Check(first.SummonCost == 50, "Early summon cost must stay at 50");
+        for (var i = 0; i < HeroCatalog.All.Count; i++)
+            Check(HeroCatalog.All[i].ArtIndex == i, "Hero art index must match the website order");
+    }
+
+    private static void TestSummonAt()
+    {
+        var model = Started();
+        HeroUnit hero;
+        string error;
+        Check(model.TrySummonAt(4, out hero, out error), error);
+        Check(hero.Slot == 4 && model.HeroAt(4) == hero, "Targeted summon must use the chosen platform");
+        Check(!model.TrySummonAt(4, out hero, out error), "Occupied platform must reject a summon");
     }
 
     private static void TestMergeRules()
@@ -167,6 +179,7 @@ internal static class TowerDefenseModelTests
     {
         TestStart();
         TestDeterministicSummon();
+        TestSummonAt();
         TestMergeRules();
         TestMergeConsumesOnlyMatchingStar();
         TestSkillsAndCooldown();
