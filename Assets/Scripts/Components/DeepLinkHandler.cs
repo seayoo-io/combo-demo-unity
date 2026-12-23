@@ -1,4 +1,5 @@
 using System.Collections;
+using ComboAdventure;
 using UnityEngine;
 
 // 深链处理器：监听 iOS/Android 自定义 URL scheme 等深链唤起，并以 Toast 显示链接
@@ -7,6 +8,14 @@ public class DeepLinkHandler : MonoBehaviour
 {
     // 单例实例
     public static DeepLinkHandler Instance { get; private set; }
+    SocialChallenge pending;
+
+    internal SocialChallenge TakeChallenge()
+    {
+        var value = pending;
+        pending = null;
+        return value;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void OnBeforeSceneLoad()
@@ -43,10 +52,26 @@ public class DeepLinkHandler : MonoBehaviour
         Application.deepLinkActivated -= OnDeepLinkActivated;
     }
 
-    // 深链唤起回调：打印日志并以 Toast 显示链接
+    // 登录、选角或战斗时只暂存最近一条邀请，由大厅取出并再次检查日期和关卡。
     private void OnDeepLinkActivated(string url)
     {
-        Log.I($"DeepLink activated: {url}");
+        if (url != null && url.StartsWith("combo-adventure://challenge", System.StringComparison.Ordinal))
+        {
+            if (url.TryReadChallenge(out var challenge))
+            {
+                pending = challenge;
+                Log.I($"[冒险] 收到好友挑战 stage={challenge.Stage + 1}");
+                Toast.Show("收到挑战，返回冒险大厅后查看");
+            }
+            else
+            {
+                Log.W("[冒险] 无效的挑战链接");
+                Toast.Show("挑战链接无效");
+            }
+            return;
+        }
+        // 经典深链测试仍显示原文，避免把可能含有登录凭证的 URL 写进日志。
+        Log.I("DeepLink activated");
         Toast.Show($"DeepLink: {url}");
     }
 

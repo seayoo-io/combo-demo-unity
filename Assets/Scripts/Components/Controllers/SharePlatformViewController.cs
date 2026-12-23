@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Combo;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,6 +28,39 @@ public class SharePlatformViewController : MonoBehaviour
     private VideoShareOptions videoShareOptions;
     private LinkShareOptions linkShareOptions;
     private ShareType shareType = ShareType.Image;
+    private ShareTarget[] targets;
+    private Func<bool> cardSession;
+    private bool waiting;
+
+    // Ask the installed SDK. A distribution's domain list does not describe system share.
+    internal static ShareTarget[] AvailableTargets
+    {
+        get
+        {
+            try
+            {
+                var available = ComboSDK.GetAvailableShareTargets() ?? Array.Empty<ShareTarget>();
+                var known = Array.FindAll(available, target => Enum.IsDefined(typeof(ShareTarget), target));
+                Log.I($"[分享] SDK 可用目标数={known.Length}");
+                return known;
+            }
+            catch (Exception e)
+            {
+                Log.W($"[分享] 获取可用目标失败 {e.GetType().Name}");
+                return Array.Empty<ShareTarget>();
+            }
+        }
+    }
+
+    public static bool HasTargets => AvailableTargets.Length != 0;
+
+    internal void BindCard(ShareTarget[] available, Func<bool> isCurrent, ImgShareEvent content)
+    {
+        targets = available;
+        cardSession = isCurrent;
+        ImgShareContent(content);
+    }
+
     void Awake()
     {
         EventSystem.Register(this);
@@ -107,6 +139,25 @@ public class SharePlatformViewController : MonoBehaviour
 
     private void Share(ShareTarget shareTarget, ShareScene? shareScene = null)
     {
+        Log.I($"[分享] 请求 {shareType} 目标={shareTarget} 场景={shareScene}");
+        if (waiting)
+        {
+            Log.W("[分享] 等待上一次分享回调");
+            Toast.Show("请等待上一次分享完成");
+            return;
+        }
+        if (cardSession != null && !cardSession())
+        {
+            Log.W("[分享] 战绩所属角色已失效");
+            Toast.Show("请重新打开战绩卡");
+            return;
+        }
+        if (Array.IndexOf(targets, shareTarget) < 0)
+        {
+            Log.W("[分享] SDK 未提供该分享目标");
+            Toast.Show("当前分享渠道不可用");
+            return;
+        }
         ShareOptions opts = null;
         switch (shareType)
         {
@@ -190,45 +241,65 @@ public class SharePlatformViewController : MonoBehaviour
                 break;
         }
         
-        if (opts != null)
+        if (opts == null) return;
+        // Unity's native bridge keeps one callback slot for Share.
+        waiting = true;
+        try
         {
+            Log.I($"[分享] 调用 SDK 目标={shareTarget} 场景={shareScene}");
             ComboSDK.Share(opts, result =>
             {
-                if(result.IsSuccess)
+                waiting = false;
+                if (cardSession != null && !cardSession())
+                {
+                    Log.W("[分享] 忽略已失效角色的分享回调");
+                    return;
+                }
+                if (result?.IsSuccess == true)
                 {
                     Toast.Show("分享成功");
-                    Log.I("分享成功");
+                    Log.I($"[分享] SDK 返回成功 目标={shareTarget} 场景={shareScene}");
+                    return;
                 }
-                else
-                {   
-                    var err = result.Error;
-                    Toast.Show("分享失败：" + err.Message);
-                    Log.E("分享失败: " + err.DetailMessage);
+                var err = result?.Error;
+                if (err?.Code == ErrorCode.UserCancelled)
+                {
+                    Toast.Show("已取消分享");
+                    Log.I($"[分享] 已取消 目标={shareTarget} 场景={shareScene}");
+                    return;
                 }
+                Toast.Show("分享失败：" + (err?.Message ?? "未收到有效结果"));
+                Log.E($"[分享] SDK 返回失败 目标={shareTarget} 场景={shareScene} 错误码={err?.Code}");
             });
+        }
+        catch (Exception e)
+        {
+            waiting = false;
+            Log.E($"[分享] 调用失败 目标={shareTarget} {e.GetType().Name}");
+            Toast.Show("无法调起分享，请稍后重试");
         }
     }
 
     private void SetSharePlatformButtonActive()
     {
-        var dictionary = new Dictionary<ShareTarget, Button>(){
-            {ShareTarget.SYSTEM, buttons[0]},
-            {ShareTarget.TAPTAP, buttons[1]},
-            {ShareTarget.AGORA, buttons[2]},
-            {ShareTarget.WEIXIN, buttons[3]},
-            {ShareTarget.WEIBO, buttons[4]},
-            {ShareTarget.DOUYIN, buttons[5]},
-            {ShareTarget.QQ, buttons[6]}
+        targets = targets ?? AvailableTargets;
+        var platforms = new[] {
+            ShareTarget.SYSTEM, ShareTarget.TAPTAP, ShareTarget.AGORA, ShareTarget.WEIXIN,
+            ShareTarget.WEIBO, ShareTarget.DOUYIN, ShareTarget.QQ
         };
-        var shareTargets = ComboSDK.GetAvailableShareTargets();
-        foreach(ShareTarget shareTarget in shareTargets)
+        var tabs = buttons[0].GetComponent<TabButton>().tabGroup;
+        bool selected = false;
+        for (int i = 0; i < platforms.Length; i++)
         {
-            Button button;
-            dictionary.TryGetValue(shareTarget, out button);
-            if (button != null)
-            {
-                button.gameObject.SetActive(true);
-            }
+            bool available = Array.IndexOf(targets, platforms[i]) >= 0;
+            buttons[i].gameObject.SetActive(available);
+            tabs.tabPages[i].SetActive(available && !selected);
+            selected |= available;
+        }
+        if (!selected)
+        {
+            Log.W("[分享] 未找到可用的分享目标");
+            Toast.Show("没有可用分享平台");
         }
     }
 }

@@ -18,26 +18,40 @@ public class Game : MonoBehaviour
     public Image roleImage;
     public Transform leftControlPanel;
     public Transform rightControlPanel;
+    public bool AdventureAnnouncementsUnread { get; private set; }
+    int announcementRequest;
 
     void Start()
     {
+        Log.I("[Game] 初始化大厅和 SDK 测试入口");
         EventSystem.Register(this);
         var info = ComboSDK.GetLoginInfo();
         if (info == null || string.IsNullOrEmpty(info.comboId))
         {
+            Log.W("[Game] 缺少登录信息，返回登录");
             SceneManager.LoadScene("Login");
             return;
         }
-        var role = PlayerController.GetRoleInfo(PlayerController.GetPlayer());
+        var role = PlayerController.GetPlayer()?.role;
+        if (role == null)
+        {
+            Log.W("[Game] 缺少角色，返回登录");
+            SceneManager.LoadScene("Login");
+            return;
+        }
         Sprite sprite;
         GameManager.Instance.RoleDic.TryGetValue(role.type, out sprite);
         roleImage.sprite = sprite;
         CheckAnnouncements(role.roleId, role.roleLevel);
+        GameManager.Instance.SDKConfigLoaded += SetupBtnStatus;
         SetupBtnStatus();
+        ComboAdventure.AdventureRoot.Attach(this, info.comboId, role);
     }
 
     void OnDestroy()
     {
+        if (GameManager.Instance != null)
+            GameManager.Instance.SDKConfigLoaded -= SetupBtnStatus;
         EventSystem.UnRegister(this);
     }
 
@@ -125,10 +139,7 @@ public class Game : MonoBehaviour
                     })
                     .ToList();
                 UIController.ShowAnnouncementView(announcements);
-                var openAnnoImage = FindImageByTag(openAnnouncementsBtn.transform, "announcement");
-                if (openAnnoImage != null) openAnnoImage.gameObject.SetActive(false);
-                var getAnnoImage = FindImageByTag(getAnnouncementsBtn.transform, "announcement");
-                if (getAnnoImage != null) getAnnoImage.gameObject.SetActive(false);
+                MarkAnnouncementsRead();
             }
             else
             {
@@ -156,11 +167,23 @@ public class Game : MonoBehaviour
     [EventSystem.BindEvent]
     void OpenAnnouncement(OpenAnnouncementsEvent evt)
     {
+        MarkAnnouncementsRead();
+    }
+
+    public void MarkAnnouncementsRead()
+    {
+        ++announcementRequest;
+        SetAnnouncementBadge(false);
+    }
+
+    void SetAnnouncementBadge(bool unread)
+    {
+        AdventureAnnouncementsUnread = unread;
         var image = FindImageByTag(openAnnouncementsBtn.transform, "announcement");
-        image.gameObject.SetActive(false);
+        if (image != null) image.gameObject.SetActive(unread);
         var getAnnoImage = FindImageByTag(getAnnouncementsBtn.transform, "announcement");
         if (getAnnoImage != null)
-            getAnnoImage.gameObject.SetActive(false);
+            getAnnoImage.gameObject.SetActive(unread);
     }
 
     [EventSystem.BindEvent]
@@ -172,8 +195,9 @@ public class Game : MonoBehaviour
         CheckAnnouncements(evt.role.roleId, evt.role.roleLevel);
     }
 
-    private void CheckAnnouncements(string profile = null, int? level = null)
+    internal void CheckAnnouncements(string profile = null, int? level = null, bool silent = false)
     {
+        int request = ++announcementRequest;
         var opts = new CheckAnnouncementsOptions();
         if(profile != null)
         {
@@ -183,18 +207,18 @@ public class Game : MonoBehaviour
                 Level = (int)level
             };
         }
+        Log.D("[Game] 检查公告红点");
         ComboSDK.CheckAnnouncements(opts, res =>{
+            if (!this || request != announcementRequest) return;
             if(res.IsSuccess)
             {
-                var image = FindImageByTag(openAnnouncementsBtn.transform, "announcement");
-                image.gameObject.SetActive(res.Data.newAnnouncementsAvailable);
-                var getAnnoImage = FindImageByTag(getAnnouncementsBtn.transform, "announcement");
-                if (getAnnoImage != null)
-                    getAnnoImage.gameObject.SetActive(res.Data.newAnnouncementsAvailable);
+                SetAnnouncementBadge(res.Data.newAnnouncementsAvailable);
+                Log.D($"[Game] 检查公告完成 unread={AdventureAnnouncementsUnread}");
             }
             else
             {
-                Toast.Show($"检查公告信息失败：{res.Error.Message}");
+                Log.W("[Game] 检查公告失败");
+                if (!silent) Toast.Show($"检查公告信息失败：{res.Error.Message}");
             }
         });
     }
@@ -222,15 +246,17 @@ public class Game : MonoBehaviour
 
     private void SetupBtnStatus()
     {
+        var config = GameManager.Instance.sdkConfig;
+        Log.I($"[Game] 刷新 SDK 按钮，配置就绪={config != null}");
         Button shareBtn = leftControlPanel.Find("share_btn")?.GetComponent<Button>();
         if (shareBtn != null)
         {
-            shareBtn.gameObject.SetActive(GameManager.Instance.sdkConfig.supportShare);
+            shareBtn.gameObject.SetActive(SharePlatformViewController.HasTargets);
         }
         Button taskBtn = rightControlPanel.Find("task_btn")?.GetComponent<Button>();
         if (taskBtn != null)
         {
-            taskBtn.gameObject.SetActive(GameManager.Instance.sdkConfig.supportAds);
+            taskBtn.gameObject.SetActive(config?.supportAds == true);
         }
     }
 }

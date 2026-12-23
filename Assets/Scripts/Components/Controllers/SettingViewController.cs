@@ -25,28 +25,18 @@ public static class SettingViewController
 
     public static void OnLogout()
     {
+        Log.I("[Setting] 开始登出");
         ComboSDK.Logout(r =>
         {
             if (r.IsSuccess)
             {
-                var result = r.Data;
-                if (result == null || string.IsNullOrEmpty(result.comboId))
-                {
-                    Toast.Show($"用户未登录");
-                    return;
-                }
-                Toast.Show($"用户 {result.comboId} 登出成功");
-                Log.I($"登出成功: UserId - {result.comboId}");
+                // A successful logout can also mean the SDK had no active user.
+                Toast.Show(string.IsNullOrEmpty(r.Data?.comboId) ? "用户未登录" : $"用户 {r.Data.comboId} 登出成功");
                 GameClient.Logout();
-                var currentPlayer = PlayerController.GetPlayer();
-                if(currentPlayer != null)
-                {
-                    Object.Destroy(currentPlayer.gameObject);
-                    PlayerController.ClearInfo(currentPlayer);
-                }
+                Login.ClearPlayerSession();
                 SettingView.DestroyAll();
+                Log.I("[Setting] 登出成功，返回登录页");
                 SceneManager.LoadScene("Login");
-                GameManager.Instance.sdkIsLogin = false;
             }
             else
             {
@@ -96,9 +86,6 @@ public static class SettingViewController
 
     private static bool isNotGuestAccount() {
         var loginInfo = ComboSDK.GetLoginInfo();
-        if (loginInfo.idp == "guest") {
-            return false;
-        }
-        return true;
+        return loginInfo?.idp != "guest";
     }
 }

@@ -4,7 +4,7 @@ public class CategoryManager : MonoBehaviour
 {
     public Transform parentTransform;
     // 发行平台前缀，与 ProductManager 里按 productName 做前缀匹配的规则对应（忽略大小写）
-    private static readonly string[] Categories = { "iOS", "Android", "HarmonyOS", "WebGL", "Windows" };
+    internal static readonly string[] Categories = { "iOS", "Android", "HarmonyOS", "WebGL", "Windows" };
 
     void Start()
     {

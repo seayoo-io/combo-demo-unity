@@ -8,12 +8,14 @@ public class PlayerPanel : MonoBehaviour
 {
     public RectTransform playerItemPanel;
     public Text playerItemCount;
-    private static int extraCount = 0;
-    private static Coroutine playerItemLerp;
+    private int extraCount = 0;
+    private Coroutine playerItemLerp;
 
     void Start()
     {
         EventSystem.Register(this);
+        GameManager.Instance.gold = 0;
+        Log.I("[PlayerPanel] 刷新当前角色测试金币");
         UpdateCoin(true);
     }
 
@@ -31,6 +33,8 @@ public class PlayerPanel : MonoBehaviour
     {
         GameClient.GetPlayerItems(data =>
         {
+            if (this == null) return;
+            if (data == null) { Log.W("[PlayerPanel] 获取测试金币失败，未收到物品列表"); return; }
             int newCount = 0;
             playerItemPanel.gameObject.SetActive(true);
             
@@ -40,6 +44,7 @@ public class PlayerPanel : MonoBehaviour
             }
             newCount += extraCount;
             GameManager.Instance.gold = newCount;
+            Log.I("[PlayerPanel] 已刷新当前角色测试金币");
             SetCoin(newCount, firstLaunch);
             CoinUpdatedEvent.Invoke(new CoinUpdatedEvent{ coin = newCount });
         }); 

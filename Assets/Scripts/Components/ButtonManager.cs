@@ -48,7 +48,16 @@ public static class ButtonManager
             {ButtonType.PreloadAdButton, true},
             {ButtonType.ShowAdButton, true},
             {ButtonType.PurchaseButton, true}};
-    #elif UNITY_IOS
+    #elif UNITY_WEBGL
+        // NativeWebGL exposes purchase and both ad operations. Keep unsupported
+        // actions disabled instead of sending them into branches with no callback.
+        private static readonly Dictionary<ButtonType, bool> enableButton = new Dictionary<ButtonType, bool>{
+            {ButtonType.PreloadAdButton, true},
+            {ButtonType.ShowAdButton, true},
+            {ButtonType.PurchaseButton, true},
+            {ButtonType.SentryCaptureButton, true},
+            {ButtonType.SentryCrashButton, true}};
+    #elif UNITY_IOS || UNITY_OPENHARMONY
         private static Dictionary<ButtonType, bool> enableButton = new Dictionary<ButtonType, bool>{
             {ButtonType.LogoutButton, true}, 
             {ButtonType.ClearButton, false}, 

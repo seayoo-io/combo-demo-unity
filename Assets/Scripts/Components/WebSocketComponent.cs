@@ -77,7 +77,9 @@ public class WebSocketComponent : MonoBehaviour
         if (data != "PONG")
         {
             MailListManager.Instance.SaveMail(ParseMail(data));
-            Message.Show(data);
+            var adventure = FindObjectOfType<ComboAdventure.AdventureRoot>();
+            if (adventure == null || !adventure.NotifyBaseMail()) Message.Show(data);
+            else Log.D("[Adventure] 战斗中收到系统来信，回到基地后刷新邮箱");
         }
         else
         {

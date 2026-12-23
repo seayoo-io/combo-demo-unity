@@ -58,34 +58,33 @@ internal class SelectView : View<SelectView>
 
     public void DeleteRole()
     {
+        if (currentRole == null) { Log.W("[Select] 尚未选择要删除的角色"); return; }
+        var selected = currentRole;
         UIController.Alert(UIAlertType.Singleton, "提示", $"是否删除该账号 {currentRole.roleId}", "取消", "确认删除",
         () => {},
         () =>{
             deleleButton.interactable = false;
             enterGameBtn.interactable = false;
-            GameClient.DeleteRole(currentRole.roleId, data => {
+            GameClient.DeleteRole(selected.roleId, data => {
+                if (this == null) return;
                 ShowRoleList();
             }, (error) => {
-                if(error != "invalid headers") return;
-                UIController.Alert(UIAlertType.Singleton, "提示", "登陆状态失效，请重新登陆", "切换账号", () => {
-                    Login login = FindObjectOfType<Login>();
-                    if(login != null)
-                    {
-                        login.OnSwitchAccount();
-                        Destroy();
-                    }
-                });
+                if (this == null || error != "invalid headers") return;
+                Login.ShowExpiredSession(Destroy);
             });
         });  
     }
 
     private void EnterGame()
     {
+        if (currentRole == null) { Log.W("[Select] 进入游戏失败，尚未选择角色"); return; }
+        Log.I("[Select] 进入游戏并绑定所选角色");
         SceneManager.LoadScene("Game");
         var newPlayer = PlayerController.SpawnPlayer(currentRole);
         DontDestroyOnLoad(newPlayer);
-        PlayerController.UpdateRole(PlayerController.GetPlayer(), currentRole);
-        PlayerController.PlayerEnterGame(PlayerController.GetPlayer());
+        var player = newPlayer.GetComponent<Player>();
+        PlayerController.UpdateRole(player, currentRole);
+        PlayerController.PlayerEnterGame(player);
         MailListManager.Instance.RefreshPath();
     }
 
@@ -124,9 +123,13 @@ internal class SelectView : View<SelectView>
             Destroy(child.gameObject);
         }
         slotViews.Clear();
+        currentRole = null;
+        roleInfos.Clear();
         GameClient.GetRolesList(GameManager.Instance.ZoneId, GameManager.Instance.ServerId, datas => {
-            if(datas == null)
+            if (this == null) return;
+            if(datas == null || datas.Count == 0)
             {
+                Log.I("[Select] 当前无角色，显示创建槽");
                 LoadSlotView(number: 3);
                 return;
             }
@@ -146,15 +149,8 @@ internal class SelectView : View<SelectView>
             deleleButton.interactable = true;
             enterGameBtn.interactable = true;
         }, (error) => {
-            if(error != "invalid headers") return;
-            UIController.Alert(UIAlertType.Singleton, "提示", "登陆状态失效，请重新登陆", "切换账号", () => {
-                Login login = FindObjectOfType<Login>();
-                if(login != null)
-                {
-                    login.OnSwitchAccount();
-                    Destroy();
-                }
-            });
+            if (this == null || error != "invalid headers") return;
+            Login.ShowExpiredSession(Destroy);
         });
     }
 

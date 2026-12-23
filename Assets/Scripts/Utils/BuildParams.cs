@@ -34,7 +34,7 @@ public class BuildParams
         var json = JsonUtility.ToJson(paramz);
         File.WriteAllText(filePath, json);
 
-        Log.I($"Build params saved: {json}");
+        Log.I("Build params saved");
     }
 
     public static BuildParams Load()
@@ -45,7 +45,7 @@ public class BuildParams
         {
             TextAsset jsonTextAsset = Resources.Load<TextAsset>("ComboSDKBuildParams");
             instance = JsonUtility.FromJson<BuildParams>(jsonTextAsset.text);
-            Log.I("Build params loaded: " + jsonTextAsset.text);
+            Log.I("Build params loaded");
             return instance;
         }
         catch (Exception)

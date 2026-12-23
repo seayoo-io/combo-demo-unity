@@ -15,6 +15,9 @@ public class GameManager : MonoBehaviour
     public Dictionary<int, Sprite> RoleDic = new Dictionary<int, Sprite>();
     public GameConfig config; // 游戏初始化配置
     public ComboSDKConfig sdkConfig { get; private set; } // ComboSDK 配置（domains）
+    public bool IsSDKConfigLoading { get; private set; }
+    public event Action SDKConfigLoaded;
+    private int configRequest;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void OnBeforeSceneLoad()
@@ -24,7 +27,7 @@ public class GameManager : MonoBehaviour
             GameObject gameManagerObject = new GameObject("GameManager");
             Instance = gameManagerObject.AddComponent<GameManager>();
             DontDestroyOnLoad(gameManagerObject); // 保证在切换场景时不会被销毁
-            Instance.InitializeSDKConfig(); // 初始化SDK配置
+            Instance.RetrySDKConfig();
         }
     }
 
@@ -75,28 +78,62 @@ public class GameManager : MonoBehaviour
     }
 
     // 加载 SDK 配置（用于根据 Domains 控制 Demo 功能可用性）
-    private void InitializeSDKConfig()
+    public void RetrySDKConfig()
     {
-        Log.I("Start SDK Config");
-        if (BuildParams.GetBuildKey() == null)
+        if (sdkConfig != null || IsSDKConfigLoading)
         {
+            Log.I("[SDK 配置] 已就绪或正在请求，忽略重复加载");
+            return;
+        }
+        Log.I("[SDK 配置] 准备加载发行版本能力");
+        var buildKey = BuildParams.GetBuildKey();
+        if (string.IsNullOrWhiteSpace(buildKey))
+        {
+            Log.W("[SDK 配置] 缺少 Build Key");
             Toast.Show("请先设置 Build Key");
             return;
         }
-        var distro = ComboSDK.GetDistro();
-        GameClient.GetDomains(
-            gameId: BuildParams.GetGameId(),
-            buildKey: BuildParams.GetBuildKey(),
-            distro: distro,
-            action: parameters =>
-            {
-                sdkConfig = new ComboSDKConfig(parameters);
-                Log.I($"Get domains success, domains: {string.Join(", ", sdkConfig.domains)}");
-            },
-            onError: errorMessage =>
-            {
-                Log.I($"Error Occurred: {errorMessage}");
-            }
-        );
+
+        var request = ++configRequest;
+        IsSDKConfigLoading = true;
+        try
+        {
+            Log.I($"[SDK 配置] 开始请求 #{request}");
+            GameClient.GetDomains(BuildParams.GetGameId(), buildKey, ComboSDK.GetDistro(),
+                domains =>
+                {
+                    // 超时只开放重试。如尚未发起新请求，仍接受同一次请求的迟到结果。
+                    if (this == null || request != configRequest || sdkConfig != null) return;
+                    if (domains == null || domains.Count == 0)
+                    {
+                        FailSDKConfig(request, "域列表为空");
+                        return;
+                    }
+                    sdkConfig = new ComboSDKConfig(domains);
+                    IsSDKConfigLoading = false;
+                    Log.I($"[SDK 配置] 加载成功 #{request} 分享={sdkConfig.supportShare} 广告={sdkConfig.supportAds}");
+                    SDKConfigLoaded?.Invoke();
+                },
+                _ => FailSDKConfig(request, "请求失败"));
+            if (IsSDKConfigLoading) StartCoroutine(WaitForSDKConfig(request));
+        }
+        catch (Exception ex)
+        {
+            FailSDKConfig(request, ex.GetType().Name);
+        }
+    }
+
+    // GetDomains 在返回列表中没有当前发行版本时不会触发回调，不能一直禁止重试。
+    private System.Collections.IEnumerator WaitForSDKConfig(int request)
+    {
+        yield return new WaitForSecondsRealtime(15f);
+        FailSDKConfig(request, "等待超时");
+    }
+
+    private void FailSDKConfig(int request, string reason)
+    {
+        if (this == null || request != configRequest || !IsSDKConfigLoading) return;
+        IsSDKConfigLoading = false;
+        Log.W($"[SDK 配置] {reason} #{request}，可重试");
     }
 }

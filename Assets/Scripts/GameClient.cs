@@ -83,6 +83,10 @@ public class ListProduct : Serializable
     public string productName;
     [JsonProperty("price")]
     public double price;
+    [JsonProperty("currency")]
+    public string currency;
+    [JsonProperty("iap_available")]
+    public bool iapAvailable;
     [JsonProperty("icon_url")]
     public string iconUrl;
 }
@@ -358,9 +362,12 @@ public class Distro : Serializable
 public static class GameClient
 {
     private static string session = "";
+    private static int loginRequest;
     private static string gameId = "";
     private static string endpoint = "";
     private static string[] limitProduct = {};
+    internal static int SessionVersion { get; private set; }
+    internal static bool HasSession => !string.IsNullOrEmpty(session);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     public static void Setup()
@@ -374,6 +381,7 @@ public static class GameClient
     // 登录
     public static void Login(string token, Action<bool> action)
     {
+        int request = ++loginRequest;
         HttpRequest.Post(new HttpRequestOptions
         {
             url = $"{endpoint}/{gameId}/login",
@@ -381,12 +389,18 @@ public static class GameClient
             headers = Headers()
         }, resp =>
         {
+            if (request != loginRequest)
+            {
+                Log.W("[登录] 忽略已失效的登录请求");
+                return;
+            }
             if (resp.IsSuccess)
             {
                 try
                 {
                     var data = resp.Body.ToJson<LoginResponse>();
                     session = data.sessionToken;
+                    SessionVersion++;
                     limitProduct = data.grantedLimitProduct;
                     action.Invoke(true);
                 }
@@ -411,12 +425,15 @@ public static class GameClient
     // 登出
     public static void Logout()
     {
+        loginRequest++;
         session = "";
+        SessionVersion++;
+        limitProduct = Array.Empty<string>();
     }
 
     // 创建订单
     // redeemOfferCode 为 true 时创建 App Store Offer Code 兑换订单，在 meta 中声明 redeem_app_store_offer_code
-    public static void CreateOrder(string productId, int quantity, Action<string> onOrderToken, Action onError, bool redeemOfferCode = false)
+    public static void CreateOrder(string productId, int quantity, Action<string> onOrderToken, Action onError, bool redeemOfferCode = false, Action<string> orderError = null)
     {
         if (string.IsNullOrEmpty(session))
         {
@@ -424,6 +441,8 @@ public static class GameClient
             onError.Invoke();
             return;
         }
+        Log.I("[商店] 创建订单");
+        int version = SessionVersion;
         HttpRequest.Post(new HttpRequestOptions
         {
             url = $"{endpoint}/{gameId}/create-order",
@@ -444,95 +463,104 @@ public static class GameClient
             headers = Headers()
         }, resp =>
         {
-            Log.D(resp.ToString());
-            if (resp.IsSuccess)
+            var data = StoreResponse<CreateOrderResponse>("创建订单", version, resp);
+            if (string.IsNullOrEmpty(data?.orderToken))
             {
-                try
-                {
-                    var data = resp.Body.ToJson<CreateOrderResponse>();
-                    onOrderToken.Invoke(data.orderToken);
-                } catch (Exception e)
-                {
-                    LogError("CreateOrder ParseDataFailed: " + e.ToString());
-                }
-            } else
-            {
-                try
-                {
-                    LogErrorWithToast(resp.Body.ToJson<ErrorResponse>());
-                } catch (Exception)
-                {
-                    LogErrorWithToast(resp.Body.ToText());
-                }
-                onError.Invoke();
+                Log.W("[商店] 未取得有效订单");
+                string reason = version != SessionVersion ? "登录已失效，请重新登录" : StoreError(resp, "创建订单失败，请刷新");
+                if (orderError != null) orderError(reason);
+                else { Toast.Show(reason); onError.Invoke(); }
+                return;
             }
+            onOrderToken(data.orderToken);
         });
     }
 
-    //获取用户购买的物品
-    public static void GetPlayerItems(Action<PlayerItems[]> action)
+    // 只展示已知的服务器拒单原因，不输出原始报文。
+    private static string StoreError(HttpResponse response, string fallback)
     {
+        if (response.IsSuccess) return fallback;
+        try
+        {
+            var error = response.Body.ToJson<ErrorResponse>();
+            if (error?.error == "invalid headers") return "登录已失效，请重新登录";
+            if (error?.message == "you have already bought this product") return "商品已购买，请刷新背包";
+            if (error?.message == "limited products do not allow frequent purchase") return "限购商品一分钟内请勿重复下单";
+        }
+        catch (Exception e) { Log.W("[商店] 无法识别错误 " + e.GetType().Name); }
+        return fallback;
+    }
+
+    // 商店接口的请求头和响应中含有凭证，只记录操作和状态。业务回调在解析之外调用。
+    private static T StoreResponse<T>(string operation, int version, HttpResponse response) where T : class
+    {
+        if (version != SessionVersion)
+        {
+            Log.W("[商店] 忽略过期会话 " + operation);
+            return null;
+        }
+        try
+        {
+            if (response.IsSuccess)
+            {
+                var data = response.Body.ToJson<T>();
+                if (data != null)
+                {
+                    Log.I("[商店] " + operation + "成功");
+                    return data;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log.W("[商店] 响应解析异常 " + e.GetType().Name);
+        }
+        Log.W($"[商店] {operation}失败 status={response.StatusCode}");
+        return null;
+    }
+
+    public static void GetPlayerItems(Action<PlayerItems[]> action, Action onError = null)
+    {
+        Log.I("[商店] 查询背包");
+        int version = SessionVersion;
         HttpRequest.Get(new HttpRequestOptions
         {
             url = $"{endpoint}/{gameId}/get-player-items",
-            body = new GetPlayerItemsRequest { },
+            body = new GetPlayerItemsRequest(),
             headers = Headers()
         }, resp =>
         {
-            Log.D(resp.ToString());
-            try
+            var items = StoreResponse<PlayerItems[]>("查询背包", version, resp);
+            if (items == null)
             {
-                var data = resp.Body.ToJson<PlayerItems[]>();
-                if (resp.IsSuccess)
+                if (onError != null) onError();
+                else if (version == SessionVersion)
                 {
-                    action.Invoke(data);
+                    Toast.Show(StoreError(resp, "获取物品失败，请稍后重试"));
+                    action(Array.Empty<PlayerItems>());
                 }
-                else
-                {
-                    try
-                    {
-                        LogErrorWithToast(resp.Body.ToJson<ErrorResponse>());
-                    } catch (Exception)
-                    {
-                        LogErrorWithToast(resp.Body.ToText());
-                    }
-                    action.Invoke(new PlayerItems[0]);
-                }
-            } catch (Exception)
-            {
-                action.Invoke(new PlayerItems[0]);
+                return;
             }
+            limitProduct = Array.ConvertAll(Array.FindAll(items,
+                item => item?.itemId?.StartsWith("limit_", StringComparison.Ordinal) == true), item => item.itemId);
+            action(items);
         });
     }
 
-    // 获取商品列表
-    public static void GetListProduct(Action<ListProduct[]> action) {
-        HttpRequest.Get(new HttpRequestOptions{
+    public static void GetListProduct(Action<ListProduct[]> action, Action onError = null)
+    {
+        Log.I("[商店] 查询商品");
+        int version = SessionVersion;
+        HttpRequest.Get(new HttpRequestOptions
+        {
             url = $"{endpoint}/{gameId}/list-products",
             headers = Headers()
         }, resp =>
         {
-            Log.D(resp.ToString());
-            try
-            {
-                if(resp.IsSuccess)
-                {
-                    var data = resp.Body.ToJson<ListProduct[]>();
-                    action.Invoke(data);
-                }
-                else{
-                    try
-                    {
-                        LogErrorWithToast(resp.Body.ToJson<ErrorResponse>());
-                    } catch (Exception)
-                    {
-                        LogErrorWithToast(resp.Body.ToText());
-                    }
-                }
-            } catch(Exception)
-            {
-                
-            }
+            var products = StoreResponse<ListProduct[]>("查询商品", version, resp);
+            if (products != null) action(products);
+            else if (onError != null) onError();
+            else if (version == SessionVersion) Toast.Show(StoreError(resp, "获取商品失败，请稍后重试"));
         });
     }
 
@@ -582,6 +610,16 @@ public static class GameClient
             Log.I($"[Complain] list targets succeeded, count={targets.Length}");
             onSuccess(targets);
         });
+    }
+
+    internal static void PostAdventure(string operation, Serializable body, Action<HttpResponse> done)
+    {
+        HttpRequest.Post(new HttpRequestOptions
+        {
+            url = $"{endpoint}/{gameId}/adventure/{operation}",
+            body = body,
+            headers = Headers()
+        }, done);
     }
 
     // 获取商品图片
@@ -882,6 +920,11 @@ public static class GameClient
 
     public static void ReportEvent(ReportEventBase reportEventBase, Action<string> onError)
     {
+        ReportEvent(reportEventBase, onError, null);
+    }
+
+    internal static void ReportEvent(ReportEventBase reportEventBase, Action<string> onError, Action onAccepted)
+    {
         Serializable body = new ReportEventBase();
         if (reportEventBase is LoginReportEvent)
         {
@@ -1002,6 +1045,8 @@ public static class GameClient
                 cardCnt = cardDrawResule.cardCnt
             };
         }
+        int version = SessionVersion;
+        Log.I("[上报] 开始提交 " + reportEventBase.type);
         HttpRequest.Post(new HttpRequestOptions
         {
             url = $"{endpoint}/{gameId}/report-event",
@@ -1009,29 +1054,28 @@ public static class GameClient
             headers = Headers()
         }, resp =>
         {
-            try
+            if (version != SessionVersion)
             {
-                Log.D(resp.ToString());
-                if(resp.IsSuccess)
-                {
-                    Toast.Show("上报成功");
-                }
-                else
-                {
-                    try
-                    {
-                        LogErrorWithToast(resp.Body.ToJson<ErrorResponse>());
-                        onError.Invoke(resp.Body.ToJson<ErrorResponse>().error);
-                    } catch (Exception)
-                    {
-                        LogErrorWithToast(resp.Body.ToText());
-                        onError.Invoke(resp.Body.ToText());
-                    }
-                }
-            } catch(Exception error)
-            {
-                Log.I(error);
+                Log.W("[上报] 忽略旧会话回调");
+                return;
             }
+            if (resp != null && resp.IsSuccess)
+            {
+                Log.I("[上报] 游戏服已接收");
+                if (onAccepted != null) onAccepted();
+                else Toast.Show("上报成功");
+                return;
+            }
+            ErrorResponse error = null;
+            try { if (resp != null) error = resp.Body.ToJson<ErrorResponse>(); }
+            catch (Exception e) { Log.W("[上报] 解析错误响应失败 " + e.GetType().Name); }
+            Log.W("[上报] 游戏服未确认");
+            if (onAccepted == null)
+            {
+                if (error != null) LogErrorWithToast(error);
+                else Toast.Show("上报失败，请稍后再试");
+            }
+            onError?.Invoke(error?.error ?? "report_failed");
         });
     }
 

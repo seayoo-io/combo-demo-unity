@@ -1,0 +1,743 @@
+AddListener | Components/Controllers/SharePlatformViewController.cs | agoraBtn.onClick | Share(ShareTarget.AGORA)
+AddListener | Components/Controllers/SharePlatformViewController.cs | douyinContactsBtn.onClick | Share(ShareTarget.DOUYIN, ShareScene.DOUYIN_CONTACTS)
+AddListener | Components/Controllers/SharePlatformViewController.cs | douyinEditBtn.onClick | Share(ShareTarget.DOUYIN, ShareScene.DOUYIN_EDIT)
+AddListener | Components/Controllers/SharePlatformViewController.cs | douyinPublishBtn.onClick | Share(ShareTarget.DOUYIN, ShareScene.DOUYIN_PUBLISH)
+AddListener | Components/Controllers/SharePlatformViewController.cs | qqBtn.onClick | Share(ShareTarget.QQ, ShareScene.QQ)
+AddListener | Components/Controllers/SharePlatformViewController.cs | qzoneBtn.onClick | Share(ShareTarget.QQ, ShareScene.QZONE)
+AddListener | Components/Controllers/SharePlatformViewController.cs | systemBtn.onClick | Share(ShareTarget.SYSTEM)
+AddListener | Components/Controllers/SharePlatformViewController.cs | taptapBtn.onClick | Share(ShareTarget.TAPTAP)
+AddListener | Components/Controllers/SharePlatformViewController.cs | weiboBtn.onClick | Share(ShareTarget.WEIBO)
+AddListener | Components/Controllers/SharePlatformViewController.cs | weixinFavoriteBtn.onClick | Share(ShareTarget.WEIXIN, ShareScene.WEIXIN_FAVORITE)
+AddListener | Components/Controllers/SharePlatformViewController.cs | weixinSessionBtn.onClick | Share(ShareTarget.WEIXIN, ShareScene.WEIXIN_SESSION)
+AddListener | Components/Controllers/SharePlatformViewController.cs | weixinTimelineBtn.onClick | Share(ShareTarget.WEIXIN, ShareScene.WEIXIN_TIMELINE)
+AddListener | Components/HyperlinkText.cs | mHyperlinkText.onHrefClick | OnHyperlinkTextInfo
+AddListener | Components/InputFieldWithHistory.cs | dropdown.onValueChanged | OnDropdownItemSelected
+AddListener | Components/InputFieldWithHistory.cs | inputField.onEndEdit | OnSaveInput
+AddListener | Components/Views/APIStatusView.cs | backBtn.onClick | Destroy
+AddListener | Components/Views/AlertView.cs | cancelBtn.onClick | OnClickCancelBtn
+AddListener | Components/Views/AlertView.cs | cancelBtn.onClick | OnClickCancelBtn
+AddListener | Components/Views/AlertView.cs | confirmBtn.onClick | OnClickConfirmBtn
+AddListener | Components/Views/AnnouncementCellView.cs | clickBtn.onClick | OnClick
+AddListener | Components/Views/AnnouncementView.cs | closeBtn.onClick | Destroy
+AddListener | Components/Views/CategoryItemView.cs | itemBtn.onClick | OnClickItem
+AddListener | Components/Views/CategoryView.cs | homeBtn.onClick | OnGoHomeConfigBtn
+AddListener | Components/Views/ChangeTimeView.cs | closeBtn.onClick | lambda
+AddListener | Components/Views/ChangeTimeView.cs | confirmBtn.onClick | Confirm
+AddListener | Components/Views/ComplainContextRow.cs | removeButton.onClick | Remove
+AddListener | Components/Views/ComplainContextRow.cs | typeDropdown.onValueChanged | OnTypeChanged
+AddListener | Components/Views/ComplainParameterView.cs | addContextButton.onClick | AddContextRow
+AddListener | Components/Views/ComplainParameterView.cs | cancelButton.onClick | Close
+AddListener | Components/Views/ComplainParameterView.cs | retryButton.onClick | LoadTargets
+AddListener | Components/Views/ComplainParameterView.cs | submitButton.onClick | Submit
+AddListener | Components/Views/ComplainView.cs | cancelBtn.onClick | Destroy
+AddListener | Components/Views/ComplainView.cs | complainBtn.onClick | OnComplainConfigBtn
+AddListener | Components/Views/ErrorTrackView.cs | cancelBtn.onClick | OnClickCancelBtn
+AddListener | Components/Views/ErrorTrackView.cs | captureBtn.onClick | OnCaptureConfirmBtn
+AddListener | Components/Views/ErrorTrackView.cs | crashBtn.onClick | OnCrashConfirmBtn
+AddListener | Components/Views/ErrorTrackView.cs | reportDataBtn.onClick | OnDataConfirmBtn
+AddListener | Components/Views/LanguageView.cs | changeLanguageBtn.onClick | SetLanguagePreference
+AddListener | Components/Views/LanguageView.cs | closeBtn.onClick | Destroy
+AddListener | Components/Views/LanguageView.cs | dropdown.onValueChanged | DropdownChenge
+AddListener | Components/Views/MailCellView.cs | clickBtn.onClick | OnClickButton
+AddListener | Components/Views/MailView.cs | closeBtn.onClick | Destroy
+AddListener | Components/Views/MailView.cs | readAllButton.onClick | ReadAllMail
+AddListener | Components/Views/MailView.cs | readButton.onClick | ReadMail
+AddListener | Components/Views/PlayerInfoView.cs | cancelBtn.onClick | OnCancelConfigBtn
+AddListener | Components/Views/PlayerInfoView.cs | changePasswordBtn.onClick | OnChangePasswordConfigBtn
+AddListener | Components/Views/PlayerInfoView.cs | changeRoleBtn.onClick | ChangeRole
+AddListener | Components/Views/PlayerInfoView.cs | contactSupportBtn.onClick | OnContactSupportConfigBtn
+AddListener | Components/Views/PlayerInfoView.cs | copyBtn.onClick | OnCopyConfigBtn
+AddListener | Components/Views/PlayerInfoView.cs | copyComboIdBtn.onClick | OnCopyComboIdConfigBtn
+AddListener | Components/Views/PlayerInfoView.cs | deleteAccountBtn.onClick | OnDeleteAccountConfigBtn
+AddListener | Components/Views/PlayerInfoView.cs | manageAccountBtn.onClick | OnManageAccountConfigBtn
+AddListener | Components/Views/ProductDescView.cs | cancelBtn.onClick | OnCancelConfigBtn
+AddListener | Components/Views/ProductDescView.cs | confirmBtn.onClick | OnConfirmPurchaseEvent
+AddListener | Components/Views/ProductQuantityView.cs | cancelBtn.onClick | OnCancelConfigBtn
+AddListener | Components/Views/ProductQuantityView.cs | quitBtn.onClick | OnQuitConfigBtn
+AddListener | Components/Views/RankView.cs | homeBtn.onClick | OnGoHomeConfigBtn
+AddListener | Components/Views/RoleSelectView.cs | changeRoleCreateTimeBtn.onClick | ClickChangeRoleTimeBtn
+AddListener | Components/Views/RoleSelectView.cs | confirmBtn.onClick | OnConfirm
+AddListener | Components/Views/RoleSelectView.cs | returnBtn.onClick | lambda
+AddListener | Components/Views/RoleSelectView.cs | toggle.onValueChanged | OnValueChange
+AddListener | Components/Views/RoleView.cs | clickBtn.onClick | OnClick
+AddListener | Components/Views/SelectView.cs | closeBtn.onClick | OnReturnBtnAction
+AddListener | Components/Views/SelectView.cs | deleleButton.onClick | DeleteRole
+AddListener | Components/Views/SelectView.cs | enterGameBtn.onClick | EnterGame
+AddListener | Components/Views/ServerButtonView.cs | button.onClick | OnButtonClicked
+AddListener | Components/Views/ServerView.cs | closeBtn.onClick | Destroy
+AddListener | Components/Views/ServerView.cs | enterCreateRoleBtn.onClick | EnterRoleView
+AddListener | Components/Views/SettingView.cs | appSettingsBtn.onClick | OnAppSettingsBtn
+AddListener | Components/Views/SettingView.cs | cancelBtn.onClick | OnClickCancelBtn
+AddListener | Components/Views/SettingView.cs | clearBtn.onClick | OnClearConfirmBtn
+AddListener | Components/Views/SettingView.cs | fangchenmiBtn.onClick | OnFangchenmiBtn
+AddListener | Components/Views/SettingView.cs | logoutBtn.onClick | OnLogoutConfirmBtn
+AddListener | Components/Views/SettingView.cs | playerAgreementBtn.onClick | OnPlayerAgreementBtn
+AddListener | Components/Views/SettingView.cs | privacyChildrenBtn.onClick | OnPrivacyChildrenBtn
+AddListener | Components/Views/SettingView.cs | privacyPolicyBtn.onClick | OnPrivacyPolicyBtn
+AddListener | Components/Views/SettingView.cs | resetGuestBtn.onClick | OnResetGuestBtn
+AddListener | Components/Views/SettingView.cs | thirdPartyBtn.onClick | OnThirdPartyBtn
+AddListener | Components/Views/ShareContentView.cs | closeBtn.onClick | OnCloseBtn
+AddListener | Components/Views/ShareContentView.cs | imgSelectPlatformBtn.onClick | lambda
+AddListener | Components/Views/ShareContentView.cs | linkSelectPlatformBtn.onClick | lambda
+AddListener | Components/Views/ShareContentView.cs | videoSelectPlatformBtn.onClick | lambda
+AddListener | Components/Views/ShareContentView.cs | videoSelectPlatformLocationBtn.onClick | lambda
+AddListener | Components/Views/SharePlatformView.cs | closeBtn.onClick | OnCloseBtn
+AddListener | Components/Views/ShopView.cs | homeBtn.onClick | OnGoHomeConfigBtn
+AddListener | Components/Views/ShortLinkView.cs | cancelBtn.onClick | OnClickCancelBtn
+AddListener | Components/Views/ShortLinkView.cs | openBtn.onClick | OnOpenShortLink
+AddListener | Components/Views/SlotView.cs | clickBtn.onClick | OnClick
+AddListener | Components/Views/StatusView.cs | apiStatusBtn.onClick | OnAPITestBtn
+AddListener | Components/Views/StatusView.cs | closeBtn.onClick | Destroy
+AddListener | Components/Views/SystemShareView.cs | cancelBtn.onClick | OnClickCancelBtn
+AddListener | Components/Views/SystemShareView.cs | linkShareBtn.onClick | OnLinkShareConfirmBtn
+AddListener | Components/Views/SystemShareView.cs | localImageShareBtn.onClick | OnLocalShareConfirmBtn
+AddListener | Components/Views/SystemShareView.cs | onlineImageShareBtn.onClick | OnOnlineShareConfirmBtn
+AddListener | Components/Views/TaskView.cs | cancelBtn.onClick | OnClickCancelBtn
+AddListener | Components/Views/UpdateGameView.cs | forceUpdateBtn.onClick | lambda
+AddListener | Components/Views/UpdateGameView.cs | hotUpdateBtn.onClick | lambda
+AddListener | Components/Views/UpdateGameView.cs | hotUpdateFinishedBtn.onClick | lambda
+AddListener | Components/Views/WebViewParameterView.cs | closeBtn.onClick | Destroy
+AddListener | Components/Views/WebViewParameterView.cs | giftInput.onValueChanged | ValidateInput
+AddListener | Components/Views/WebViewParameterView.cs | openAnnouncementBtn.onClick | OnConfirm
+Asset | Resources/Prefabs/APICellView.prefab | c375fdb58ce4c4586a344d5fa891b3e9
+Asset | Resources/Prefabs/APIStatusView.prefab | 1a09276d446a84a398d109f2cf380811
+Asset | Resources/Prefabs/AlertView.prefab | fc5be7ec7021e37448caaa8eed45f3d9
+Asset | Resources/Prefabs/AnnouncementCellView.prefab | b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6
+Asset | Resources/Prefabs/AnnouncementView.prefab | d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6
+Asset | Resources/Prefabs/CategoryItemView.prefab | 4134b44ee571441a9b82f7d0a24be6d0
+Asset | Resources/Prefabs/CategoryView.prefab | a2c4ed61f9e34faa8f1b1df2f580b4f8
+Asset | Resources/Prefabs/ChangeTimeView.prefab | 7802418bbaaed87458e25fd5f2dc4f89
+Asset | Resources/Prefabs/CharacterView.prefab | d50d2968ec667d6479de581c4fafca21
+Asset | Resources/Prefabs/ComplainParameterView.prefab | bad231d89500d40eb842757ecad94b4a
+Asset | Resources/Prefabs/ComplainView.prefab | 03aca615522283b49942059dcc1e9777
+Asset | Resources/Prefabs/ErrorTrackView.prefab | 9a10241854c7c034b8248606e7f7c9a7
+Asset | Resources/Prefabs/LanguageView.prefab | 1b998deb611d34b41a5418ca4309dd92
+Asset | Resources/Prefabs/LoadingBar.prefab | a820916055a997c4abe9e65c4748ac0b
+Asset | Resources/Prefabs/LoadingView.prefab | 4272ab4bbbadba545a39d37aca6232ec
+Asset | Resources/Prefabs/MailCellView.prefab | d7fad5b495165384c9afb8ab6dc93b7e
+Asset | Resources/Prefabs/MailView.prefab | 9f131f86ea52a2b449e52870e3aed075
+Asset | Resources/Prefabs/Message.prefab | 3e52e0005df6e974a88c71cb4bd4ced0
+Asset | Resources/Prefabs/Player.prefab | ba598d153ebcb5748998dd980e35d0eb
+Asset | Resources/Prefabs/PlayerInfoView.prefab | c52cc064dd4757a4086d469f21819bbb
+Asset | Resources/Prefabs/ProductDescView.prefab | 4f3a5b8305b9b464284e14e52b139209
+Asset | Resources/Prefabs/ProductQuantityView.prefab | 77e0aa2d1ac46d64ea235773a4a208b8
+Asset | Resources/Prefabs/ProductView.prefab | 1583e33934658e64bbf421878f2ecc74
+Asset | Resources/Prefabs/RankView.prefab | bc2aacb2eef60144caefc0a4692159cf
+Asset | Resources/Prefabs/RoleSelectView.prefab | d49598061f6f2504e8de66be217c8b61
+Asset | Resources/Prefabs/RoleView.prefab | 07c942b0afc03ab41bc3eb6a22964e28
+Asset | Resources/Prefabs/SelectView.prefab | 26dbae7bb2ded7943b660e690152d6f9
+Asset | Resources/Prefabs/ServerButtonView.prefab | 7d1b83f9202f85442883c999ff59de98
+Asset | Resources/Prefabs/ServerView.prefab | 1f18ac1937b465b4fb7f71197ee9d4cd
+Asset | Resources/Prefabs/SettingView.prefab | 942ffbe3d4f33df46a847f1ad867fbda
+Asset | Resources/Prefabs/ShareContentOptionView.prefab | 011327aea26bafc4087cf7692e5f9c80
+Asset | Resources/Prefabs/SharePlantformOptionView.prefab | 32a7b5ffaea62d842baa9be7bb4f0900
+Asset | Resources/Prefabs/ShopView.prefab | b758b5ebf7d87834f819b76851fe0278
+Asset | Resources/Prefabs/ShortLinkView.prefab | e4b532d4b08cb4e46bb1f2fa42cbc7e8
+Asset | Resources/Prefabs/SlotView.prefab | 8d88602cada116a439091d5779b73cc6
+Asset | Resources/Prefabs/StatusView.prefab | c5affa95ce9fb4b44bf250dd009e6ca4
+Asset | Resources/Prefabs/SystemShareView.prefab | 4782649150e443944bce10171109b312
+Asset | Resources/Prefabs/TabButtonView.prefab | 1aa3e6298fe8b464aa77a6484619444c
+Asset | Resources/Prefabs/TaskView.prefab | 9e3d3228e4692b042b48fba6f9cc61d6
+Asset | Resources/Prefabs/Toast.prefab | b0aa700bf0cedae49af73b16050b93e2
+Asset | Resources/Prefabs/UpdateGameView.prefab | 4810d0bee6d04414b9df9d0452a5e4d1
+Asset | Resources/Prefabs/WanjiaView.prefab | 15b55d4213feb9c4ca57420c1bca24d5
+Asset | Resources/Prefabs/WebViewParameterView.prefab | 99d2d942df37bfe439b503c6cfede15b
+Asset | Resources/Prefabs/ZongmenView.prefab | 6dda7c401f6cfd0459c769e7335e07b3
+Asset | Scenes/Game.unity | 2cda990e2423bbf4892e6590ba056729
+Asset | Scenes/Login.unity | c9a07b1852848ac49a5ad2d847f506bf
+BindEvent | Components/Controllers/APIStatusController.cs | TestSingleAPI | APIClickEvent
+BindEvent | Components/Controllers/AdManager.cs | HandlePreloadAdEvent | PreloadAdEvent
+BindEvent | Components/Controllers/AdManager.cs | HandleShowAdEvent | ShowAdEvent
+BindEvent | Components/Controllers/AdManager.cs | OnCoinUpdated | CoinUpdatedEvent
+BindEvent | Components/Controllers/GamerManager.cs | HandleOpenShortLinkEvent | OpenShortLinkEvent
+BindEvent | Components/Controllers/ProductManager.cs | HandlePurchaseEvent | PurchaseEvent
+BindEvent | Components/Controllers/ProductQuantityController.cs | HandlePurchaseEvent | ConfirmPurchaseEvent
+BindEvent | Components/Controllers/RankManager.cs | Complain | ComplainEvent
+BindEvent | Components/Controllers/ReportDataManager.cs | ChangeTime | ChangeTimeEvent
+BindEvent | Components/Controllers/ReportDataManager.cs | HandleActiveValueEvent | ActiveValueEvent
+BindEvent | Components/Controllers/ReportDataManager.cs | HandleCardDraw | CardDrawEvent
+BindEvent | Components/Controllers/ReportDataManager.cs | HandleDrawCard | DrawCardvent
+BindEvent | Components/Controllers/ReportDataManager.cs | HandleLoginEvent | LoginEvent
+BindEvent | Components/Controllers/ReportDataManager.cs | HandlePromoPseudoPurchaseEvent | PromoPseudoPurchaseEvent
+BindEvent | Components/Controllers/ReportDataManager.cs | HandleRoundEndEvent | BattleEndEvent
+BindEvent | Components/Controllers/ReportDataManager.cs | HandleRoundEndEvent | RoundEndEvent
+BindEvent | Components/Controllers/SharePlatformViewController.cs | ImgShareContent | ImgShareEvent
+BindEvent | Components/Controllers/SharePlatformViewController.cs | LinkShareContent | LinkShareEvent
+BindEvent | Components/Controllers/SharePlatformViewController.cs | VideoShareContent | VideoShareEvent
+BindEvent | Components/Controllers/ShortLinkViewController.cs | HandleOpenShortLinkEvent | OpenShortLinkEvent
+BindEvent | Components/Views/APICellView.cs | UpdateStatus | APITestResultEvent
+BindEvent | Components/Views/AnnouncementView.cs | OnSelectAnnouncement | SelectAnnouncementEvent
+BindEvent | Components/Views/ChangeTimeView.cs | ChangeRoleCreateTime | UpdateTimeEvent
+BindEvent | Components/Views/MailView.cs | ReceiveMail | SendMailEvent
+BindEvent | Components/Views/MailView.cs | UpdateMail | ReceivedMailEvent
+BindEvent | Components/Views/ProductQuantityView.cs | HandleModifyProductQuantityEvent | ModifyProductQuantityEvent
+BindEvent | Components/Views/ProductView.cs | ShowLimitProductText | PurchaseSuccessEvent
+BindEvent | Components/Views/RoleSelectView.cs | ChangeRoleTime | ChangeTimeEvent
+BindEvent | Components/Views/RoleSelectView.cs | ClickRole | ClickRoleEvent
+BindEvent | Components/Views/SelectView.cs | Close | CloseSeleteView
+BindEvent | Components/Views/SelectView.cs | Refresh | CloseSeleteRoleEvent
+BindEvent | Components/Views/SelectView.cs | SelectRole | ClickSlotViewEvent
+BindEvent | Components/Views/ServerView.cs | ClickServer | ClickServerEvent
+BindEvent | Game.cs | ChangeRole | ChangeRoleEvent
+BindEvent | Game.cs | OpenAnnouncement | OpenAnnouncementsEvent
+BindEvent | Login.cs | OnLoadGameFinished | GameLoadFinishedEvent
+BindEvent | Login.cs | OnUpdateGame | UpdateGameFinishedEvent
+BindEvent | Login.cs | OpenAnnouncement | OpenAnnouncementsEvent
+BindEvent | Panels/PlayerPanel.cs | OnRequestUpdateCoin | RequestUpdateCoinEvent
+BuildScene | Assets/Scenes/Game.unity | 2cda990e2423bbf4892e6590ba056729
+BuildScene | Assets/Scenes/Login.unity | c9a07b1852848ac49a5ad2d847f506bf
+Component | Resources/Prefabs/APICellView.prefab | APICellView | APICellView | enabled=1
+Component | Resources/Prefabs/APIStatusView.prefab | APIStatusView | APIStatusController | enabled=1
+Component | Resources/Prefabs/APIStatusView.prefab | APIStatusView | APIStatusView | enabled=1
+Component | Resources/Prefabs/AlertView.prefab | AlertView | AlertView | enabled=1
+Component | Resources/Prefabs/AnnouncementCellView.prefab | AnnouncementCellView | AnnouncementCellView | enabled=1
+Component | Resources/Prefabs/AnnouncementView.prefab | AnnouncementView | AnnouncementView | enabled=1
+Component | Resources/Prefabs/CategoryItemView.prefab | CategoryItemView | CategoryItemView | enabled=1
+Component | Resources/Prefabs/CategoryView.prefab | CategoryView | CategoryView | enabled=1
+Component | Resources/Prefabs/CategoryView.prefab | CategoryView/CategoryPanel/Viewport/Content | CategoryManager | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView | ChangeTimeView | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView/Popup/Panel (1)/Panel (1) | DatePickerGroup | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView/Popup/Panel (1)/Panel (1)/left_panel/YMD/Day_Picker | DatePicker | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView/Popup/Panel (1)/Panel (1)/left_panel/YMD/Month_Picker | DatePicker | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView/Popup/Panel (1)/Panel (1)/left_panel/YMD/Year_Picker | DatePicker | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView/Popup/Panel (1)/Panel (1)/right_panel/Time/Hour_Picker | DatePicker | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView/Popup/Panel (1)/Panel (1)/right_panel/Time/Minute_Picker | DatePicker | enabled=1
+Component | Resources/Prefabs/ChangeTimeView.prefab | ChangeTimeView/Popup/Panel (1)/Panel (1)/right_panel/Time/Second_Picker | DatePicker | enabled=1
+Component | Resources/Prefabs/CharacterView.prefab | CharacterView | CharacterView | enabled=1
+Component | Resources/Prefabs/ComplainParameterView.prefab | ComplainParameterView | ComplainParameterView | enabled=1
+Component | Resources/Prefabs/ComplainParameterView.prefab | ComplainParameterView/Panel/FormScroll/Viewport/Content/ContextRows/ContextRowTemplate[off] | ComplainContextRow | enabled=1
+Component | Resources/Prefabs/ComplainView.prefab | ComplainView | ComplainView | enabled=1
+Component | Resources/Prefabs/ErrorTrackView.prefab | ErrorTrackView | ErrorTrackView | enabled=1
+Component | Resources/Prefabs/LanguageView.prefab | LanguageView | LanguageView | enabled=1
+Component | Resources/Prefabs/LoadingBar.prefab | LoadingBar | LoadingBar | enabled=1
+Component | Resources/Prefabs/LoadingView.prefab | LoadingView | LoadingView | enabled=1
+Component | Resources/Prefabs/MailCellView.prefab | MailCellView | MailCellView | enabled=1
+Component | Resources/Prefabs/MailView.prefab | MailView | MailView | enabled=1
+Component | Resources/Prefabs/Message.prefab | Message | Message | enabled=1
+Component | Resources/Prefabs/Player.prefab | Player | Player | enabled=1
+Component | Resources/Prefabs/PlayerInfoView.prefab | PlayerInfoView | PlayerInfoView | enabled=1
+Component | Resources/Prefabs/ProductDescView.prefab | ProductDescView | ProductDescView | enabled=1
+Component | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView | ProductQuantityView | enabled=1
+Component | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel | ProductQuantityController | enabled=1
+Component | Resources/Prefabs/ProductView.prefab | ProductView | ProductView | enabled=1
+Component | Resources/Prefabs/RankView.prefab | RankView | RankManager | enabled=1
+Component | Resources/Prefabs/RankView.prefab | RankView | RankView | enabled=1
+Component | Resources/Prefabs/RoleSelectView.prefab | RoleSelectView | RoleSelectView | enabled=1
+Component | Resources/Prefabs/RoleView.prefab | RoleView | RoleView | enabled=1
+Component | Resources/Prefabs/SelectView.prefab | SelectView | SelectView | enabled=1
+Component | Resources/Prefabs/SelectView.prefab | SelectView/panel/Panel/Scroll View/Viewport/Content | ServerButtonManager | enabled=1
+Component | Resources/Prefabs/ServerButtonView.prefab | ServerButtonView | ServerButtonView | enabled=1
+Component | Resources/Prefabs/ServerView.prefab | ServerView | ServerView | enabled=1
+Component | Resources/Prefabs/ServerView.prefab | ServerView/Popup/Panel/Panel/Panel/Scroll View/Viewport/Content | ServerButtonManager | enabled=1
+Component | Resources/Prefabs/ServerView.prefab | ServerView/Popup/Panel/Panel/Panel/Scroll View/Viewport/Content | TabGroup | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView | SettingView | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabButtonGroup | TabGroup | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Gamer[off] | GamerManager | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Gamer[off]/Panel/Panel | InputFieldWithHistory | enabled=1
+Component | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off] | ReportDataManager | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView | ShareContentView | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/TabButtonGroup | TabGroup | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/TabPanel/img | GamerManager | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/TabPanel/link[off] | GamerManager | enabled=1
+Component | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/TabPanel/video[off] | GamerManager | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView | SharePlatformView | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup | SharePlatformViewController | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup | TabGroup | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup/Button | TabButton | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup/Button[off] | TabButton | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup/Button[off] | TabButton | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup/Button[off] | TabButton | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup/Button[off] | TabButton | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup/Button[off] | TabButton | enabled=1
+Component | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/TabButtonGroup/Button[off] | TabButton | enabled=1
+Component | Resources/Prefabs/ShopView.prefab | ShopView | ShopView | enabled=1
+Component | Resources/Prefabs/ShopView.prefab | ShopView/ProductPanel/Viewport/Content | ProductManager | enabled=1
+Component | Resources/Prefabs/ShortLinkView.prefab | ShortLinkView | ShortLinkView | enabled=1
+Component | Resources/Prefabs/ShortLinkView.prefab | ShortLinkView/Popup/Content/ShortLinkChoicePanel/Panel/Panel | InputFieldWithHistory | enabled=1
+Component | Resources/Prefabs/SlotView.prefab | SlotView | SlotView | enabled=1
+Component | Resources/Prefabs/StatusView.prefab | StatusView | StatusView | enabled=1
+Component | Resources/Prefabs/SystemShareView.prefab | SystemShareView | SystemShareView | enabled=1
+Component | Resources/Prefabs/TabButtonView.prefab | TabButtonView | TabButton | enabled=1
+Component | Resources/Prefabs/TabButtonView.prefab | TabButtonView | TabButtonView | enabled=1
+Component | Resources/Prefabs/TaskView.prefab | TaskView | TaskView | enabled=1
+Component | Resources/Prefabs/TaskView.prefab | TaskView/Popup/Content/AdPanel/Panel/Panel | InputFieldWithHistory | enabled=1
+Component | Resources/Prefabs/TaskView.prefab | TaskView/Popup/Content/AdPanel/Panel/Scenario_Panel | InputFieldWithHistory | enabled=1
+Component | Resources/Prefabs/Toast.prefab | Toast | Toast | enabled=1
+Component | Resources/Prefabs/UpdateGameView.prefab | UpdateGameView | UpdateGameView | enabled=1
+Component | Resources/Prefabs/UpdateGameView.prefab | UpdateGameView/Panel | LayoutRefresher | enabled=1
+Component | Resources/Prefabs/UpdateGameView.prefab | UpdateGameView/Panel/ForceUpdatePanel[off] | LayoutRefresher | enabled=1
+Component | Resources/Prefabs/UpdateGameView.prefab | UpdateGameView/Panel/ForceUpdatePanel[off]/Text | LayoutRefresher | enabled=1
+Component | Resources/Prefabs/UpdateGameView.prefab | UpdateGameView/Panel/HotUpdatePanel[off] | LayoutRefresher | enabled=1
+Component | Resources/Prefabs/UpdateGameView.prefab | UpdateGameView/Panel/HotUpdatePanel[off]/Text | LayoutRefresher | enabled=1
+Component | Resources/Prefabs/WanjiaView.prefab | WanjiaView | WanjiaView | enabled=1
+Component | Resources/Prefabs/WebViewParameterView.prefab | WebViewParameterView | WebViewParameterView | enabled=1
+Component | Resources/Prefabs/ZongmenView.prefab | ZongmenView | ZongmenView | enabled=1
+Component | Scenes/Game.unity | Canvas | Game | enabled=1
+Component | Scenes/Game.unity | Canvas | QuitGameController | enabled=1
+Component | Scenes/Game.unity | Canvas | WebSocketComponent | enabled=1
+Component | Scenes/Game.unity | Canvas/RightButton/task_btn | AdManager | enabled=1
+Component | Scenes/Game.unity | Canvas/Tab Area[off] | TabGroup | enabled=1
+Component | Scenes/Game.unity | Canvas/Tab Area[off]/Tab | TabButton | enabled=1
+Component | Scenes/Game.unity | Canvas/Tab Area[off]/Tab | TabButton | enabled=1
+Component | Scenes/Game.unity | Canvas/Tab Area[off]/Tab | TabButton | enabled=1
+Component | Scenes/Game.unity | Canvas/Tab Area[off]/Tab | TabButton | enabled=1
+Component | Scenes/Game.unity | Canvas/Tab Area[off]/Tab | TabButton | enabled=1
+Component | Scenes/Game.unity | Canvas/player_panel | PlayerPanel | enabled=1
+Component | Scenes/Login.unity | 'Canvas ' | Login | enabled=1
+Component | Scenes/Login.unity | 'Canvas ' | QuitGameController | enabled=1
+Component | Scenes/Login.unity | 'Canvas ' | ShortLinkViewController | enabled=1
+Component | Scenes/Login.unity | MetaInfo | MetaInfo | enabled=1
+Component | Scenes/Login.unity | Reporter | Reporter | enabled=1
+Component | Scenes/Login.unity | Reporter | ReporterMessageReceiver | enabled=1
+Component | Scenes/Login.unity | TestHttpDns | HttpDnsTest | enabled=1
+EventHandler | Resources/Prefabs/APICellView.prefab | APICellView.OnAPIClick()
+EventHandler | Resources/Prefabs/CharacterView.prefab | CharacterView.OnOpenComplainView()
+EventHandler | Resources/Prefabs/PlayerInfoView.prefab | PlayerInfoView.OnAddLevel()
+EventHandler | Resources/Prefabs/PlayerInfoView.prefab | PlayerInfoView.OnSubLevel()
+EventHandler | Resources/Prefabs/PlayerInfoView.prefab | PlayerInfoView.SynchronizeLevel()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.ModifyProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.ModifyProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.OnAddProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.OnSubProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.SynchronizeProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.SynchronizeProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.SynchronizeProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityController.SynchronizeProductQuantity()
+EventHandler | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView.OnConfirmPurchaseEvent()
+EventHandler | Resources/Prefabs/ProductView.prefab | ProductView.OnPurchase()
+EventHandler | Resources/Prefabs/RankView.prefab | RankManager.OnCharacterBtn()
+EventHandler | Resources/Prefabs/RankView.prefab | RankManager.OnWanjiaBtn()
+EventHandler | Resources/Prefabs/RankView.prefab | RankManager.OnZongmenBtn()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnActiveAvlue()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnBattleEndReport()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnCardDrawReport()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnDrawCardReport()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnLoginReport()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnOpenShortLink()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnPromoPseudoPurchase()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OnRoundEndReport()
+EventHandler | Resources/Prefabs/SettingView.prefab | SettingView.OpenLanguageView()
+EventHandler | Resources/Prefabs/TaskView.prefab | TaskView.OnPreloadAd()
+EventHandler | Resources/Prefabs/TaskView.prefab | TaskView.OnShowAd()
+EventHandler | Resources/Prefabs/WanjiaView.prefab | WanjiaView.OnOpenComplainView()
+EventHandler | Resources/Prefabs/ZongmenView.prefab | ZongmenView.OnOpenComplainView()
+EventHandler | Scenes/Game.unity | Game.GetAnnouncementsMock()
+EventHandler | Scenes/Game.unity | Game.OnComplain()
+EventHandler | Scenes/Game.unity | Game.OnErrorTrack()
+EventHandler | Scenes/Game.unity | Game.OnPlayerInfo()
+EventHandler | Scenes/Game.unity | Game.OnRank()
+EventHandler | Scenes/Game.unity | Game.OnRedeemGiftCode()
+EventHandler | Scenes/Game.unity | Game.OnSetting()
+EventHandler | Scenes/Game.unity | Game.OnShare()
+EventHandler | Scenes/Game.unity | Game.OnShop()
+EventHandler | Scenes/Game.unity | Game.OnTask()
+EventHandler | Scenes/Game.unity | Game.OpenAnnouncement()
+EventHandler | Scenes/Game.unity | Game.OpenMailView()
+EventHandler | Scenes/Game.unity | Game.OpenStatusView()
+EventHandler | Scenes/Login.unity | Login.BigWindow()
+EventHandler | Scenes/Login.unity | Login.GetAnnouncementsMock()
+EventHandler | Scenes/Login.unity | Login.MiddleWindow()
+EventHandler | Scenes/Login.unity | Login.OnContactSupport()
+EventHandler | Scenes/Login.unity | Login.OnEnterGame()
+EventHandler | Scenes/Login.unity | Login.OnLogin()
+EventHandler | Scenes/Login.unity | Login.OnLogout()
+EventHandler | Scenes/Login.unity | Login.OnSwitchAccount()
+EventHandler | Scenes/Login.unity | Login.OpenAnnouncement()
+EventHandler | Scenes/Login.unity | Login.OpenShortLink()
+EventHandler | Scenes/Login.unity | Login.SmallWindow()
+Hook | Components/Controllers/APIStatusController.cs | EventSystem.Register(this)
+Hook | Components/Controllers/APIStatusController.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/AdManager.cs | EventSystem.Register(this)
+Hook | Components/Controllers/AdManager.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/GamerManager.cs | EventSystem.Register(this)
+Hook | Components/Controllers/GamerManager.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/ProductManager.cs | EventSystem.Register(this)
+Hook | Components/Controllers/ProductManager.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/ProductQuantityController.cs | EventSystem.Register(this)
+Hook | Components/Controllers/ProductQuantityController.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/RankManager.cs | EventSystem.Register(this)
+Hook | Components/Controllers/RankManager.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/ReportDataManager.cs | EventSystem.Register(this)
+Hook | Components/Controllers/ReportDataManager.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/SharePlatformViewController.cs | EventSystem.Register(this)
+Hook | Components/Controllers/SharePlatformViewController.cs | EventSystem.UnRegister(this)
+Hook | Components/Controllers/ShortLinkViewController.cs | EventSystem.Register(this)
+Hook | Components/Controllers/ShortLinkViewController.cs | EventSystem.UnRegister(this)
+Hook | Components/DeepLinkHandler.cs | Application.deepLinkActivated += OnDeepLinkActivated
+Hook | Components/HyperlinkText.cs | OnPointerClick
+Hook | Components/TabButton.cs | OnPointerClick
+Hook | Components/Views/APICellView.cs | EventSystem.Register(this)
+Hook | Components/Views/APICellView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/AnnouncementView.cs | EventSystem.Register(this)
+Hook | Components/Views/AnnouncementView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/ChangeTimeView.cs | EventSystem.Register(this)
+Hook | Components/Views/ChangeTimeView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/CharacterView.cs | EventSystem.Register(this)
+Hook | Components/Views/CharacterView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/MailView.cs | EventSystem.Register(this)
+Hook | Components/Views/MailView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/ProductDescView.cs | EventSystem.Register(this)
+Hook | Components/Views/ProductDescView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/ProductQuantityView.cs | EventSystem.Register(this)
+Hook | Components/Views/ProductQuantityView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/ProductView.cs | EventSystem.Register(this)
+Hook | Components/Views/ProductView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/RoleSelectView.cs | EventSystem.Register(this)
+Hook | Components/Views/RoleSelectView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/SelectView.cs | EventSystem.Register(this)
+Hook | Components/Views/SelectView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/ServerView.cs | EventSystem.Register(this)
+Hook | Components/Views/ServerView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/WanjiaView.cs | EventSystem.Register(this)
+Hook | Components/Views/WanjiaView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/WebViewParameterView.cs | EventSystem.Register(this)
+Hook | Components/Views/WebViewParameterView.cs | EventSystem.UnRegister(this)
+Hook | Components/Views/ZongmenView.cs | EventSystem.Register(this)
+Hook | Components/Views/ZongmenView.cs | EventSystem.UnRegister(this)
+Hook | Components/WebSocketComponent.cs | webSocket.OnClose += OnClose
+Hook | Components/WebSocketComponent.cs | webSocket.OnError += OnError
+Hook | Components/WebSocketComponent.cs | webSocket.OnMessage += OnMessage
+Hook | Components/WebSocketComponent.cs | webSocket.OnOpen += OnOpen
+Hook | Game.cs | EventSystem.Register(this)
+Hook | Game.cs | EventSystem.UnRegister(this)
+Hook | HttpDnsTest.cs | OnGUI
+Hook | Login.cs | EventSystem.Register(this)
+Hook | Login.cs | EventSystem.UnRegister(this)
+Hook | Panels/PlayerPanel.cs | EventSystem.Register(this)
+Hook | Panels/PlayerPanel.cs | EventSystem.UnRegister(this)
+Initialize | Components/DeepLinkHandler.cs | BeforeSceneLoad | OnBeforeSceneLoad
+Initialize | Foundations/Networking/HttpDnsWebRequest.cs | BeforeSplashScreen | InitNetworkingPool
+Initialize | GameClient.cs | BeforeSceneLoad | Setup
+Initialize | GameData/GameManager.cs | BeforeSceneLoad | OnBeforeSceneLoad
+Initialize | HttpDnsEarlyTest.cs | BeforeSceneLoad | OnBeforeSceneLoad
+Initialize | Login.cs | BeforeSplashScreen | SetupByAfterAssembliesLoaded
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.CheckAnnouncements
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetAvailableShareTargets
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetDeviceId
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetDistro
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetDownloadUrl
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetGameId
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetVariant
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetVersion
+Member | Components/Controllers/APIStatusController.cs | ComboSDK.GetVersionNative
+Member | Components/Controllers/AdManager.cs | ComboSDK.PreloadAd
+Member | Components/Controllers/AdManager.cs | ComboSDK.ShowAd
+Member | Components/Controllers/AdManager.cs | ShowAdStatus.CLICKED
+Member | Components/Controllers/AdManager.cs | ShowAdStatus.REWARDED
+Member | Components/Controllers/AdManager.cs | ShowAdStatus.START
+Member | Components/Controllers/ErrorTrackViewController.cs | SentrySdk.CaptureMessage
+Member | Components/Controllers/ErrorTrackViewController.cs | SentrySdk.ConfigureScope
+Member | Components/Controllers/ErrorTrackViewController.cs | SentrySdk.PushScope
+Member | Components/Controllers/GamerManager.cs | ComboSDK.OpenShortLink
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.ContactSupport
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.IsFeatureAvailable
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.IsFeatureAvailable
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.SeayooAccount.ChangePassword
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.SeayooAccount.DeleteAccount
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.SeayooAccount.ManageAccount
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.SeayooAccount.UserId
+Member | Components/Controllers/PlayerInfoViewController.cs | ComboSDK.SeayooAccount.UserId
+Member | Components/Controllers/PlayerInfoViewController.cs | Feature.CONTACT_SUPPORT
+Member | Components/Controllers/PlayerInfoViewController.cs | Feature.SEAYOO_ACCOUNT
+Member | Components/Controllers/ProductManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ProductManager.cs | ComboSDK.IsFeatureAvailable
+Member | Components/Controllers/ProductManager.cs | ComboSDK.IsFeatureAvailable
+Member | Components/Controllers/ProductManager.cs | ComboSDK.IsFeatureAvailable
+Member | Components/Controllers/ProductManager.cs | ComboSDK.Purchase
+Member | Components/Controllers/ProductManager.cs | ComboSDK.ReportDouyinCustomEvent
+Member | Components/Controllers/ProductManager.cs | ErrorCode.FeatureUnavailable
+Member | Components/Controllers/ProductManager.cs | ErrorCode.Pending
+Member | Components/Controllers/ProductManager.cs | ErrorCode.UserCancelled
+Member | Components/Controllers/ProductManager.cs | Feature.PRODUCT_QUANTITY
+Member | Components/Controllers/ProductManager.cs | Feature.REDEEM_APP_STORE_OFFER_CODE
+Member | Components/Controllers/ProductManager.cs | Feature.REPORT_DOUYIN_CUSTOM_EVENT
+Member | Components/Controllers/ProductManager.cs | GameClient.CreateOrder
+Member | Components/Controllers/ProductManager.cs | GameClient.GetLimitProduct
+Member | Components/Controllers/ProductManager.cs | GameClient.GetListProduct
+Member | Components/Controllers/ProductManager.cs | GameClient.GetProductImg
+Member | Components/Controllers/RankManager.cs | ComboSDK.Complain
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetDistro
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetDistro
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetDistro
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetDistro
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetVariant
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetVariant
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetVariant
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.GetVariant
+Member | Components/Controllers/ReportDataManager.cs | ComboSDK.PromoPseudoPurchase
+Member | Components/Controllers/ReportDataManager.cs | GameClient.ReportEvent
+Member | Components/Controllers/ReportDataManager.cs | GameClient.ReportEvent
+Member | Components/Controllers/ReportDataManager.cs | GameClient.ReportEvent
+Member | Components/Controllers/ReportDataManager.cs | GameClient.ReportEvent
+Member | Components/Controllers/ReportDataManager.cs | GameClient.ReportEvent
+Member | Components/Controllers/ReportDataManager.cs | GameClient.ReportEvent
+Member | Components/Controllers/SettingViewController.cs | ComboSDK.GetLoginInfo
+Member | Components/Controllers/SettingViewController.cs | ComboSDK.Logout
+Member | Components/Controllers/SettingViewController.cs | ComboSDK.OpenAppSettings
+Member | Components/Controllers/SettingViewController.cs | ComboSDK.OpenGameUrl
+Member | Components/Controllers/SettingViewController.cs | ComboSDK.ResetGuest
+Member | Components/Controllers/SettingViewController.cs | GameClient.Logout
+Member | Components/Controllers/SettingViewController.cs | GameUrl.FANGCHENMI
+Member | Components/Controllers/SettingViewController.cs | GameUrl.PRIVACY_CHILDREN
+Member | Components/Controllers/SettingViewController.cs | GameUrl.PRIVACY_POLICY
+Member | Components/Controllers/SettingViewController.cs | GameUrl.THIRD_PARTY
+Member | Components/Controllers/SettingViewController.cs | GameUrl.USER_AGREEMENT
+Member | Components/Controllers/SharePlatformViewController.cs | ComboSDK.GetAvailableShareTargets
+Member | Components/Controllers/SharePlatformViewController.cs | ComboSDK.Share
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.DOUYIN_CONTACTS
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.DOUYIN_CONTACTS
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.DOUYIN_EDIT
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.DOUYIN_EDIT
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.DOUYIN_PUBLISH
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.DOUYIN_PUBLISH
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.QQ
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.QQ
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.QZONE
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.QZONE
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.WEIXIN_FAVORITE
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.WEIXIN_FAVORITE
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.WEIXIN_SESSION
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.WEIXIN_SESSION
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.WEIXIN_TIMELINE
+Member | Components/Controllers/SharePlatformViewController.cs | ShareScene.WEIXIN_TIMELINE
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.AGORA
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.AGORA
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.AGORA
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.DOUYIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.DOUYIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.DOUYIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.DOUYIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.DOUYIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.DOUYIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.DOUYIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.QQ
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.QQ
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.QQ
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.QQ
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.QQ
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.SYSTEM
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.SYSTEM
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.SYSTEM
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.TAPTAP
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.TAPTAP
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.TAPTAP
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIBO
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIBO
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIBO
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/SharePlatformViewController.cs | ShareTarget.WEIXIN
+Member | Components/Controllers/ShortLinkViewController.cs | ComboSDK.OpenShortLink
+Member | Components/Controllers/UpdateGameViewController.cs | ComboSDK.UpdateApp
+Member | Components/MetaInfo.cs | ComboSDK.GetDeviceId
+Member | Components/MetaInfo.cs | ComboSDK.GetDistro
+Member | Components/MetaInfo.cs | ComboSDK.GetGameId
+Member | Components/MetaInfo.cs | ComboSDK.GetSubvariant
+Member | Components/MetaInfo.cs | ComboSDK.GetVariant
+Member | Components/MetaInfo.cs | ComboSDK.GetVersion
+Member | Components/MetaInfo.cs | ComboSDK.GetVersionNative
+Member | Components/QuitGameController.cs | ComboSDK.IsFeatureAvailable
+Member | Components/QuitGameController.cs | ComboSDK.Quit
+Member | Components/QuitGameController.cs | Feature.QUIT
+Member | Components/Views/ComplainParameterView.cs | ComboSDK.Complain
+Member | Components/Views/ComplainParameterView.cs | GameClient.GetComplainTargets
+Member | Components/Views/ComplainView.cs | ComboSDK.GetLoginInfo
+Member | Components/Views/ComplainView.cs | ComboSDK.IsFeatureAvailable
+Member | Components/Views/ComplainView.cs | ComboSDK.SeayooAccount.UserId
+Member | Components/Views/ComplainView.cs | Feature.SEAYOO_ACCOUNT
+Member | Components/Views/LanguageView.cs | ComboSDK.LanguageCode
+Member | Components/Views/LanguageView.cs | ComboSDK.LanguageCode
+Member | Components/Views/LanguageView.cs | ComboSDK.LanguagePreference
+Member | Components/Views/LanguageView.cs | ComboSDK.LanguagePreference
+Member | Components/Views/LanguageView.cs | ComboSDK.LanguagePreference
+Member | Components/Views/LanguageView.cs | ComboSDK.LanguagePreference
+Member | Components/Views/PlayerInfoView.cs | GameClient.UpdateRoleLevel
+Member | Components/Views/PlayerInfoView.cs | GameClient.UpdateRoleLevel
+Member | Components/Views/PlayerInfoView.cs | GameClient.UpdateRoleLevel
+Member | Components/Views/RoleSelectView.cs | GameClient.CreateRole
+Member | Components/Views/SelectView.cs | GameClient.DeleteRole
+Member | Components/Views/SelectView.cs | GameClient.GetRolesList
+Member | Components/Views/ServerView.cs | GameClient.GetServerList
+Member | Components/Views/WebViewParameterView.cs | ComboSDK.OpenAnnouncements
+Member | Components/Views/WebViewParameterView.cs | ComboSDK.RedeemGiftCode
+Member | Components/WebSocketComponent.cs | ComboSDK.GetGameId
+Member | Components/WebSocketComponent.cs | ComboSDK.GetLoginInfo
+Member | Components/WebSocketComponent.cs | GameClient.GetClientEndPoint
+Member | Foundations/Networking/HttpDnsWebRequest.cs | HttpDns.ResolveSync
+Member | Foundations/Networking/HttpDnsWebSocket.cs | HttpDns.ResolveSync
+Member | Game.cs | ComboSDK.CheckAnnouncements
+Member | Game.cs | ComboSDK.GetAnnouncements
+Member | Game.cs | ComboSDK.GetLoginInfo
+Member | GameClient.cs | ComboSDK.GetGameId
+Member | GameClient.cs | GameClient.endpoint
+Member | GameClient.cs | GameClient.gameId
+Member | GameData/GameManager.cs | ComboSDK.GetDistro
+Member | GameData/GameManager.cs | GameClient.GetDomains
+Member | GameData/GameManager.cs | GameClient.GetGameConfig
+Member | GameData/Player.cs | ComboSDK.ReportCreateRole
+Member | GameData/Player.cs | ComboSDK.ReportEnterGame
+Member | HttpDnsEarlyTest.cs | ComboSDK.IsFeatureAvailable
+Member | HttpDnsEarlyTest.cs | Feature.HTTPDNS
+Member | HttpDnsEarlyTest.cs | HttpDns.ResolveSync
+Member | HttpDnsTest.cs | ComboSDK.IsFeatureAvailable
+Member | HttpDnsTest.cs | Feature.HTTPDNS
+Member | HttpDnsTest.cs | HttpDns.Resolve
+Member | HttpDnsTest.cs | HttpDns.ResolveSync
+Member | Login.cs | ComboSDK.CheckAnnouncements
+Member | Login.cs | ComboSDK.ContactSupport
+Member | Login.cs | ComboSDK.GetAnnouncements
+Member | Login.cs | ComboSDK.IsFeatureAvailable
+Member | Login.cs | ComboSDK.Login
+Member | Login.cs | ComboSDK.Logout
+Member | Login.cs | ComboSDK.OnKickOut
+Member | Login.cs | ComboSDK.UpdateApp
+Member | Login.cs | ErrorCode.UserCancelled
+Member | Login.cs | ErrorCode.UserCancelled
+Member | Login.cs | ErrorCode.UserCancelled
+Member | Login.cs | Feature.CONTACT_SUPPORT
+Member | Login.cs | GameClient.Login
+Member | Login.cs | GameClient.Logout
+Member | Login.cs | TDAnalytics.Track
+Member | Panels/PlayerPanel.cs | GameClient.GetPlayerItems
+Reflection | CheckAnnouncements | all
+Reflection | GetAvailableShareTargets | UNITY_ANDROID||UNITY_IOS
+Reflection | GetDeviceId | all
+Reflection | GetDistro | all
+Reflection | GetDownloadUrl | all
+Reflection | GetGameId | all
+Reflection | GetLoginInfo | all
+Reflection | GetVariant | UNITY_ANDROID
+Reflection | GetVersion | all
+Reflection | GetVersionNative | all
+UnityEvent | Resources/Prefabs/APICellView.prefab | APICellView@6228152196430802996 | m_OnClick | APICellView@5634478511721104500.OnAPIClick | mode=1 | state=2
+UnityEvent | Resources/Prefabs/CharacterView.prefab | CharacterView/Button@5436617361357976266 | m_OnClick | CharacterView@5966913591929933687.OnOpenComplainView | mode=1 | state=2
+UnityEvent | Resources/Prefabs/MailCellView.prefab | MailCellView/Button@1004766576852503652 | m_OnClick | null.OnOpenComplainView | mode=1 | state=2
+UnityEvent | Resources/Prefabs/PlayerInfoView.prefab | PlayerInfoView/Popup/Group_Top/Top/Panel/Panel/AddBtn@59814670144120320 | m_OnClick | PlayerInfoView@8890456849081181204.OnAddLevel | mode=1 | state=2
+UnityEvent | Resources/Prefabs/PlayerInfoView.prefab | PlayerInfoView/Popup/Group_Top/Top/Panel/Panel/LevelInputField@7972010761230676332 | m_OnSubmit | PlayerInfoView@8890456849081181204.SynchronizeLevel | mode=1 | state=2
+UnityEvent | Resources/Prefabs/PlayerInfoView.prefab | PlayerInfoView/Popup/Group_Top/Top/Panel/Panel/SubBtn@6381600817183529441 | m_OnClick | PlayerInfoView@8890456849081181204.OnSubLevel | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductDescView.prefab | ProductDescView/Panel/ButtonGroup/ConfirmBtn@2626419330586798171 | m_OnClick | null.OnConfirmPurchaseEvent | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductDescView.prefab | ProductDescView/Panel/ProductDecs/InputField@4260947291123916732 | m_OnSubmit | null.SynchronizeProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductDescView.prefab | ProductDescView/Panel/ProductDecs/InputField@4260947291123916732 | m_OnValueChanged | null.SynchronizeProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/AddAndSubPanel/Panel/AddBtn@2153689327279248873 | m_OnClick | ProductQuantityController@3336269559260883951.ModifyProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/AddAndSubPanel/Panel/AddBtn@2153689327279248873 | m_OnClick | ProductQuantityController@3336269559260883951.OnAddProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/AddAndSubPanel/Panel/InputField@8863004211734704460 | m_OnSubmit | ProductQuantityController@3336269559260883951.SynchronizeProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/AddAndSubPanel/Panel/InputField@8863004211734704460 | m_OnValueChanged | ProductQuantityController@3336269559260883951.SynchronizeProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/AddAndSubPanel/Panel/SubBtn@688751437492518995 | m_OnClick | ProductQuantityController@3336269559260883951.ModifyProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/AddAndSubPanel/Panel/SubBtn@688751437492518995 | m_OnClick | ProductQuantityController@3336269559260883951.OnSubProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/ButtonGroup/ConfirmBtn@2626419330586798171 | m_OnClick | ProductQuantityView@5148042275704583170.OnConfirmPurchaseEvent | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/ProductDecs/InputField@4260947291123916732 | m_OnSubmit | ProductQuantityController@3336269559260883951.SynchronizeProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductQuantityView.prefab | ProductQuantityView/Panel/ProductDecs/InputField@4260947291123916732 | m_OnValueChanged | ProductQuantityController@3336269559260883951.SynchronizeProductQuantity | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ProductView.prefab | ProductView@6228152196430802996 | m_OnClick | ProductView@4211704273083048651.OnPurchase | mode=1 | state=2
+UnityEvent | Resources/Prefabs/RankView.prefab | RankView/Panel/Character_Btn@3495272876043150902 | m_OnClick | RankManager@856990767059363073.OnCharacterBtn | mode=1 | state=2
+UnityEvent | Resources/Prefabs/RankView.prefab | RankView/Panel/Wanjia_Btn@2902074156669146889 | m_OnClick | RankManager@856990767059363073.OnWanjiaBtn | mode=1 | state=2
+UnityEvent | Resources/Prefabs/RankView.prefab | RankView/Panel/Zongmen_Btn@2934560045985893446 | m_OnClick | RankManager@856990767059363073.OnZongmenBtn | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ServerView.prefab | ServerView/Popup/Panel/Panel/Top/Quit_Btn@4995912769431782687 | m_OnClick | asset:SettingViewController.set_name | mode=5 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/BasisSetting/Language_Btn@5282800838797745464 | m_OnClick | SettingView@3493870000807765330.OpenLanguageView | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Gamer[off]/Panel/OpenShortLink_Btn@5508100456446138748 | m_OnClick | SettingView@3493870000807765330.OnOpenShortLink | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off]/Scroll View/Viewport/Content/Panel/Button@1773009212663273159 | m_OnClick | SettingView@3493870000807765330.OnActiveAvlue | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off]/Scroll View/Viewport/Content/Panel/Button@2557730239276505773 | m_OnClick | SettingView@3493870000807765330.OnCardDrawReport | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off]/Scroll View/Viewport/Content/Panel/Button@2597560323742129725 | m_OnClick | SettingView@3493870000807765330.OnBattleEndReport | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off]/Scroll View/Viewport/Content/Panel/Button@3023958304460650878 | m_OnClick | SettingView@3493870000807765330.OnLoginReport | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off]/Scroll View/Viewport/Content/Panel/Button@3265273543586733675 | m_OnClick | SettingView@3493870000807765330.OnDrawCardReport | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off]/Scroll View/Viewport/Content/Panel/Button@5932696631322519773 | m_OnClick | SettingView@3493870000807765330.OnPromoPseudoPurchase | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/TabPanel/Report[off]/Scroll View/Viewport/Content/Panel/Button@8477856274008568088 | m_OnClick | SettingView@3493870000807765330.OnRoundEndReport | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SettingView.prefab | SettingView/Popup/Panel/Top/Quit_Btn@3493870000250501473 | m_OnClick | asset:SettingViewController.set_name | mode=5 | state=2
+UnityEvent | Resources/Prefabs/ShareContentOptionView.prefab | ShareContentOptionView/Popup/Panel/Top/Quit_Btn@7429139086999685822 | m_OnClick | asset:SettingViewController.set_name | mode=5 | state=2
+UnityEvent | Resources/Prefabs/SharePlantformOptionView.prefab | SharePlantformOptionView/Popup/Panel/Top/Quit_Btn@5187331286902114715 | m_OnClick | asset:SettingViewController.set_name | mode=5 | state=2
+UnityEvent | Resources/Prefabs/ShortLinkView.prefab | ShortLinkView/Popup/Content/ShortLinkChoicePanel/Open_Btn@5583640005521879569 | m_OnClick | null.OnPreloadAd | mode=1 | state=2
+UnityEvent | Resources/Prefabs/SlotView.prefab | SlotView@5253600381073463504 | m_OnClick | null.OnPurchase | mode=1 | state=2
+UnityEvent | Resources/Prefabs/TabButtonView.prefab | TabButtonView@1427665157641872961 | m_OnClick | null.OnLogin | mode=1 | state=2
+UnityEvent | Resources/Prefabs/TaskView.prefab | TaskView/Popup/Content/AdPanel/Button_Group/Preload_Ad_Btn@6227930597931840706 | m_OnClick | TaskView@6227930596974861361.OnPreloadAd | mode=1 | state=2
+UnityEvent | Resources/Prefabs/TaskView.prefab | TaskView/Popup/Content/AdPanel/Button_Group/Show_Ad_Btn@6227930596979754276 | m_OnClick | TaskView@6227930596974861361.OnShowAd | mode=1 | state=2
+UnityEvent | Resources/Prefabs/WanjiaView.prefab | WanjiaView/WanjiaPanel@2917993373415959777 | m_OnClick | WanjiaView@5891596625983094130.OnOpenComplainView | mode=1 | state=2
+UnityEvent | Resources/Prefabs/ZongmenView.prefab | ZongmenView/ZongmenPanel@8434012263993297198 | m_OnClick | ZongmenView@213073795666117936.OnOpenComplainView | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/LeftDownButton/rank_btn@1513271760 | m_OnClick | Game@1849570592.OnRank | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/LeftDownButton/share_btn@81930178 | m_OnClick | Game@1849570592.OnShare | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/LeftDownButton/shop_btn@21263625 | m_OnClick | Game@1849570592.OnShop | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/LeftDownButton/track_btn@559128608 | m_OnClick | Game@1849570592.OnErrorTrack | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/PlayerInfoButton@71351731 | m_OnClick | Game@1849570592.OnPlayerInfo | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/RightButton/announcement_btn@921861524 | m_OnClick | Game@1849570592.OpenAnnouncement | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/RightButton/get_announcement_btn@161436723 | m_OnClick | Game@1849570592.GetAnnouncementsMock | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/RightButton/task_btn@1332975125 | m_OnClick | Game@1849570592.OnTask | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/RightButton/test_btn@838845378 | m_OnClick | Game@1849570592.OpenStatusView | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/SettingButton@799877453 | m_OnClick | Game@1849570592.OnSetting | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/complain_actions/complain_btn@1791068572 | m_OnClick | Game@1849570592.OnComplain | mode=0 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/complain_actions/gift_btn@971757233 | m_OnClick | Game@1849570592.OnRedeemGiftCode | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/mail_btn@1757714770 | m_OnClick | Game@1849570592.OpenMailView | mode=1 | state=2
+UnityEvent | Scenes/Game.unity | Canvas/meta_info@2126327843 | m_OnClick | null.OnCopyDeviceId | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/bigBtn@996606388 | m_OnClick | Login@221702291.BigWindow | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/contactSupportBtn@1971291758 | m_OnClick | Login@221702291.OnContactSupport | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/enterGameBtn@197751267 | m_OnClick | Login@221702291.OnEnterGame | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/getAnnouncementsBtn@639773105 | m_OnClick | Login@221702291.GetAnnouncementsMock | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/loginBtn@1879078504 | m_OnClick | Login@221702291.OnLogin | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/logoutBtn@1360792723 | m_OnClick | Login@221702291.OnLogout | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/middleBtn@226410258 | m_OnClick | Login@221702291.MiddleWindow | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/openAnnouncementsBtn@2118830645 | m_OnClick | Login@221702291.OpenAnnouncement | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/openShortLinkBtn@964008702 | m_OnClick | Login@221702291.OpenShortLink | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/smallBtn@596305239 | m_OnClick | Login@221702291.SmallWindow | mode=1 | state=2
+UnityEvent | Scenes/Login.unity | 'Canvas '/switchAccountBtn@1252406116 | m_OnClick | Login@221702291.OnSwitchAccount | mode=1 | state=2
+ViewPrefab | Components/Events/LoadingView.cs | Prefabs/LoadingView
+ViewPrefab | Components/Views/APICellView.cs | Prefabs/APICellView
+ViewPrefab | Components/Views/APIStatusView.cs | Prefabs/APIStatusView
+ViewPrefab | Components/Views/AlertView.cs | Prefabs/AlertView
+ViewPrefab | Components/Views/AnnouncementCellView.cs | Prefabs/AnnouncementCellView
+ViewPrefab | Components/Views/AnnouncementView.cs | Prefabs/AnnouncementView
+ViewPrefab | Components/Views/CategoryItemView.cs | Prefabs/CategoryItemView
+ViewPrefab | Components/Views/CategoryView.cs | Prefabs/CategoryView
+ViewPrefab | Components/Views/ChangeTimeView.cs | Prefabs/ChangeTimeView
+ViewPrefab | Components/Views/CharacterView.cs | Prefabs/CharacterView
+ViewPrefab | Components/Views/ComplainParameterView.cs | Prefabs/ComplainParameterView
+ViewPrefab | Components/Views/ComplainView.cs | Prefabs/ComplainView
+ViewPrefab | Components/Views/ErrorTrackView.cs | Prefabs/ErrorTrackView
+ViewPrefab | Components/Views/LanguageView.cs | Prefabs/LanguageView
+ViewPrefab | Components/Views/MailCellView.cs | Prefabs/MailCellView
+ViewPrefab | Components/Views/MailView.cs | Prefabs/MailView
+ViewPrefab | Components/Views/PlayerInfoView.cs | Prefabs/PlayerInfoView
+ViewPrefab | Components/Views/ProductDescView.cs | Prefabs/ProductDescView
+ViewPrefab | Components/Views/ProductQuantityView.cs | Prefabs/ProductQuantityView
+ViewPrefab | Components/Views/ProductView.cs | Prefabs/ProductView
+ViewPrefab | Components/Views/RankView.cs | Prefabs/RankView
+ViewPrefab | Components/Views/RoleSelectView.cs | Prefabs/RoleSelectView
+ViewPrefab | Components/Views/RoleView.cs | Prefabs/RoleView
+ViewPrefab | Components/Views/SelectView.cs | Prefabs/SelectView
+ViewPrefab | Components/Views/ServerButtonView.cs | Prefabs/ServerButtonView
+ViewPrefab | Components/Views/ServerView.cs | Prefabs/ServerView
+ViewPrefab | Components/Views/SettingView.cs | Prefabs/SettingView
+ViewPrefab | Components/Views/ShareContentView.cs | Prefabs/ShareContentOptionView
+ViewPrefab | Components/Views/SharePlatformView.cs | Prefabs/SharePlantformOptionView
+ViewPrefab | Components/Views/ShopView.cs | Prefabs/ShopView
+ViewPrefab | Components/Views/ShortLinkView.cs | Prefabs/ShortLinkView
+ViewPrefab | Components/Views/SlotView.cs | Prefabs/SlotView
+ViewPrefab | Components/Views/StatusView.cs | Prefabs/StatusView
+ViewPrefab | Components/Views/SystemShareView.cs | Prefabs/SystemShareView
+ViewPrefab | Components/Views/TabButtonView.cs | Prefabs/TabButtonView
+ViewPrefab | Components/Views/TaskView.cs | Prefabs/TaskView
+ViewPrefab | Components/Views/UpdateGameView.cs | Prefabs/UpdateGameView
+ViewPrefab | Components/Views/WanjiaView.cs | Prefabs/WanjiaView
+ViewPrefab | Components/Views/WebViewParameterView.cs | Prefabs/WebViewParameterView
+ViewPrefab | Components/Views/ZongmenView.cs | Prefabs/ZongmenView

@@ -230,8 +230,10 @@ PlayerSettings:
   iOSLaunchScreenCustomStoryboardPath: 
   iOSLaunchScreeniPadCustomStoryboardPath: 
   iOSDeviceRequirements: []
-  iOSURLSchemes: []
-  macOSURLSchemes: []
+  iOSURLSchemes:
+  - combo-adventure
+  macOSURLSchemes:
+  - combo-adventure
   iOSBackgroundModes: 0
   iOSMetalForceHardShadows: 0
   metalEditorSupport: 1

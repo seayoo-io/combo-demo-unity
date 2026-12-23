@@ -25,21 +25,28 @@ public class Login : MonoBehaviour
 
     private int loginRetryCount = 0;
     private string lastError = "";
+    private bool autoLoginOnStart;
+    private bool logoutPending;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSplashScreen)]
     public static void SetupByAfterAssembliesLoaded()
     {
+        // Reset even when the editor enters play mode without reloading the domain.
+        isFirstStart = true;
         ComboSDK.OnKickOut(result =>
         {
             if (result.IsSuccess)
             {
                 if (result.Data.shouldExit)
                 {
+                    Log.W("[Login] SDK 要求退出游戏");
                     Application.Quit();
                 }
                 else
                 {
-                    GameManager.Instance.sdkIsLogin = false;
+                    Log.W("[Login] 登录状态失效，返回登录页");
+                    GameClient.Logout();
+                    ClearPlayerSession();
                     SceneManager.LoadScene("Login");
                 }
             }
@@ -66,11 +73,79 @@ public class Login : MonoBehaviour
     }
     void Start()
     {
+        // Login can be revisited after logout or a kick. Auto-login only on cold start.
+        autoLoginOnStart = isFirstStart;
+        isFirstStart = false;
+        Log.I($"[Login] 启动 SDK 登录流程，首次启动={autoLoginOnStart}");
+        BeginLogin();
+    }
+
+#if COMBO_ADVENTURE_MAC
+    void Update()
+    {
+        if (!Input.anyKeyDown) return;
+        if (!enterGameBtn.isActiveAndEnabled)
+        {
+            if (!Input.GetKeyDown(KeyCode.Tab)) return;
+            var recent = FindObjectOfType<Seayoo.ComboSDK.Windows.Account.View.SeayooAccountTokenLoginView>();
+            if (recent) recent.enterGameBtn.FocusIfVisible();
+            else loginBtn.FocusIfVisible();
+            return;
+        }
+        var servers = FindObjectOfType<ServerView>();
+        if (servers)
+        {
+            if (Input.GetKeyDown(KeyCode.Tab)) servers.enterCreateRoleBtn.FocusIfVisible();
+            // Zone tabs listen for pointer clicks only. Use the same tab selection
+            // handler for numeric shortcuts on desktop.
+            for (int i = 0; i < Mathf.Min(9, servers.zoneParentTransform.childCount); ++i)
+            {
+                if (!Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i))) continue;
+                var zone = servers.zoneParentTransform.GetChild(i).GetComponent<TabButtonView>();
+                if (zone && zone.GetComponent<Button>().FocusIfVisible())
+                    servers.tabGroup.OnTabSelected(zone.button);
+            }
+            return;
+        }
+        if (!Input.GetKeyDown(KeyCode.Tab)) return;
+        var create = FindObjectOfType<RoleSelectView>();
+        if (create)
+        {
+            if (string.IsNullOrEmpty(create.nameInputField.text))
+                create.nameInputField.FocusIfVisible();
+            else
+                create.confirmBtn.FocusIfVisible();
+            return;
+        }
+        var roles = FindObjectOfType<SelectView>();
+        if (roles)
+        {
+            if (roles.enterGameBtn.IsInteractable()) roles.enterGameBtn.FocusIfVisible();
+            else if (roles.parentTransform.childCount > 0)
+            {
+                var slot = roles.parentTransform.GetChild(0).GetComponent<SlotView>();
+                if (slot && slot.slotType == SlotType.ADD) slot.clickBtn.FocusIfVisible();
+            }
+            return;
+        }
+        enterGameBtn.FocusIfVisible();
+    }
+#endif
+
+    void BeginLogin()
+    {
         CheckAnnouncements();
         if (GameManager.Instance.sdkIsLogin)
         {
-            ShowEnterGameBtn();
-            return;
+            if (!string.IsNullOrEmpty(ComboSDK.GetLoginInfo()?.comboId))
+            {
+                ShowEnterGameBtn();
+                return;
+            }
+            Log.W("[Login] SDK 会话已失效，等待手动登录");
+            GameClient.Logout();
+            ClearPlayerSession();
+            autoLoginOnStart = false;
         }
         var buildParams = BuildParams.Load();
 
@@ -102,16 +177,18 @@ public class Login : MonoBehaviour
 
     void LoginInit()
     {
-        if (isFirstStart)
-        {
-            LoadingBar.Show();
-            enterGameBtn.interactable = false;
-        }
-
         loginRetryCount = 0;
         ShowLoginBtn();
+        if (!autoLoginOnStart)
+        {
+            Log.I("[Login] 登录页就绪，等待手动登录");
+            return;
+        }
+
+        autoLoginOnStart = false;
+        LoadingBar.Show();
+        enterGameBtn.interactable = false;
         AutoLogin();
-        isFirstStart = false;
     }
 
     public void OnLogin()
@@ -138,22 +215,50 @@ public class Login : MonoBehaviour
             Role role = PlayerController.GetDefaultRole();
             GameManager.Instance.SetupDefaultRole(role);
             var newPlayer = PlayerController.SpawnPlayer(role);
-            PlayerController.PlayerEnterGame(PlayerController.GetPlayer());
+            PlayerController.PlayerEnterGame(newPlayer.GetComponent<Player>());
             DontDestroyOnLoad(newPlayer);
         }
     }
 
     public void OnLogout()
     {
+        Logout(false);
+    }
+
+    internal static void ClearPlayerSession()
+    {
+        isFirstStart = false;
+        if (GameManager.Instance != null) GameManager.Instance.sdkIsLogin = false;
+        var player = PlayerController.GetPlayer();
+        if (player == null) return;
+        PlayerController.ClearInfo(player);
+        Destroy(player.gameObject);
+    }
+
+    private void Logout(bool switchAccount)
+    {
+        if (logoutPending)
+        {
+            Log.W("[Login] 已在登出，忽略重复操作");
+            return;
+        }
+        Log.I(switchAccount ? "[Login] 开始切换账号" : "[Login] 开始登出");
+        logoutPending = true;
+        enterGameBtn.interactable = logoutBtn.interactable = switchAccountBtn.interactable = false;
         ComboSDK.Logout(result =>
         {
+            if (this == null) return;
+            logoutPending = false;
+            enterGameBtn.interactable = logoutBtn.interactable = switchAccountBtn.interactable = true;
             if (result.IsSuccess)
             {
                 GameClient.Logout();
+                ClearPlayerSession();
                 CheckAnnouncements();
-                Toast.Show($"用户 {result.Data.comboId} 退出登录");
+                Log.I("[Login] 登出成功");
+                Toast.Show(string.IsNullOrEmpty(result.Data?.comboId) ? "用户未登录" : $"用户 {result.Data.comboId} 退出登录");
                 ShowLoginBtn();
-                GameManager.Instance.sdkIsLogin = false;
+                if (switchAccount) OnLogin();
             }
             else
             {
@@ -165,6 +270,11 @@ public class Login : MonoBehaviour
 
     private void CheckAndUpdateGame(Action OnCancel)
     {
+#if UNITY_WEBGL
+        Log.W("[Login] WebGL 无 UpdateApp 接口");
+        Toast.Show("请关闭后重新打开游戏以获取更新");
+        OnCancel?.Invoke();
+#else
         // 使用聚合更新接口 UpdateApp，由 SDK 内部判断当前发行版本走渠道更新
         // 还是跳转浏览器/应用商店下载，不再自行判断 IsFeatureAvailable(UPDATE_GAME)
         ComboSDK.UpdateApp(result =>
@@ -179,6 +289,7 @@ public class Login : MonoBehaviour
                 OnCancel.Invoke();
             }
         });
+#endif
     }
 
     public void OnContactSupport()
@@ -188,8 +299,24 @@ public class Login : MonoBehaviour
 
     public void OnSwitchAccount()
     {
-        OnLogout();
-        OnLogin();
+        Logout(true);
+    }
+
+    internal static void ShowExpiredSession(Action closeLoginView)
+    {
+        Log.W("[Login] 游戏会话失效，提示重新登录");
+        UIController.Alert(UIAlertType.Singleton, "提示", "登录状态失效，请重新登录", "切换账号", () =>
+        {
+            // Role windows can also be opened from Game, which has no Login component.
+            var login = FindObjectOfType<Login>();
+            if (login == null)
+            {
+                SettingViewController.OnLogout();
+                return;
+            }
+            login.OnSwitchAccount();
+            closeLoginView();
+        });
     }
 
     public void OpenAnnouncement()
@@ -278,6 +405,7 @@ public class Login : MonoBehaviour
                 result.loginInfo.identityToken,
                 isSuccess =>
                 {
+                    if (this == null || !GameManager.Instance.sdkIsLogin) return;
                     UIController.HideLoading();
                     if (isSuccess)
                     {
@@ -296,19 +424,20 @@ public class Login : MonoBehaviour
 
         ComboSDK.Login(r =>
         {
+            if (this == null) return;
             if (r.IsSuccess)
             {
                 var result = r.Data;
                 Log.I(
-                    $"登录成功: COMBOID - {result.loginInfo.comboId}; TOKEN - {result.loginInfo.identityToken}"
+                    $"SDK 登录成功"
                 );
                 TDAnalytics.Track(
                     "sdk_login",
                     new Dictionary<string, object>() { { "role_name", "test_player" } }
                 );
-                GameClientLogin(result);
                 GameManager.Instance.sdkIsLogin = true;
                 UIController.ShowLoading();
+                GameClientLogin(result);
             }
             else
             {
@@ -370,6 +499,7 @@ public class Login : MonoBehaviour
     {
         GameManager.Instance.GetGameConfig(() =>
         {
+            if (this == null || !GameManager.Instance.sdkIsLogin) return;
             var btnText = enterGameBtn.GetComponentInChildren<Text>();
             btnText.text = GameManager.Instance.config.createRoleEnabled ? "选择服务器" : "进入游戏";
             enterGameBtn.interactable = true;
@@ -379,6 +509,7 @@ public class Login : MonoBehaviour
             switchAccountBtn.gameObject.SetActive(true);
         }, () =>
         {
+            if (this == null || !GameManager.Instance.sdkIsLogin) return;
             enterGameBtn.interactable = false;
             enterGameBtn.gameObject.SetActive(false);
             loginBtn.gameObject.SetActive(true);
@@ -390,6 +521,7 @@ public class Login : MonoBehaviour
     [EventSystem.BindEvent]
     private void OnLoadGameFinished(GameLoadFinishedEvent evt)
     {
+        if (logoutPending) return;
         loginBtn.interactable = true;
         enterGameBtn.interactable = true;
         logoutBtn.interactable = true;
@@ -409,6 +541,7 @@ public class Login : MonoBehaviour
         }
         ComboSDK.CheckAnnouncements(opts, res =>
         {
+            if (this == null) return;
             if (res.IsSuccess)
             {
                 var image = FindImageByTag(openAnnouncementsBtn.transform, "announcement");

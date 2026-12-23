@@ -23,6 +23,11 @@ public static class UpdateGameViewController
     }
 
     private static void ForceUpdate() {
+#if UNITY_WEBGL
+        // This SDK omits UpdateApp on WebGL. Keep the force-update gate in place.
+        Log.W("[Update] WebGL 无 UpdateApp 接口，保留强更提示");
+        Toast.Show("请关闭后重新打开游戏以获取更新");
+#else
         // 强制更新：改用聚合更新接口 UpdateApp，由 SDK 内部判断当前发行版本走渠道更新
         // 还是跳转浏览器/应用商店下载，不再自行判断 IsFeatureAvailable(UPDATE_GAME)
         Log.D("call UpdateApp");
@@ -42,6 +47,7 @@ public static class UpdateGameViewController
                 });
             }
         });
+#endif
     }
 
     private static void HotUpdate() {

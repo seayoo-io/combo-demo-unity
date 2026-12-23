@@ -112,15 +112,8 @@ internal class PlayerInfoView : View<PlayerInfoView>
         levelText.text = $"{level}";
         PlayerController.PlayerLevelUpdate(PlayerController.GetPlayer(), level);
         GameClient.UpdateRoleLevel(PlayerController.GetPlayer().role.roleId, level, (error) => {
-            if(error != "invalid headers") return;
-            UIController.Alert(UIAlertType.Singleton, "提示", "登陆状态失效，请重新登陆", "切换账号", () => {
-                Login login = FindObjectOfType<Login>();
-                if(login != null)
-                {
-                    login.OnSwitchAccount();
-                    Destroy();
-                }
-            });
+            if (this == null || error != "invalid headers") return;
+            Login.ShowExpiredSession(Destroy);
         });
     }
 
@@ -134,15 +127,8 @@ internal class PlayerInfoView : View<PlayerInfoView>
         levelText.text = $"{level}";
         PlayerController.PlayerLevelUpdate(PlayerController.GetPlayer(), level);
         GameClient.UpdateRoleLevel(PlayerController.GetPlayer().role.roleId, level, (error) => {
-            if(error != "invalid headers") return;
-            UIController.Alert(UIAlertType.Singleton, "提示", "登陆状态失效，请重新登陆", "切换账号", () => {
-                Login login = FindObjectOfType<Login>();
-                if(login != null)
-                {
-                    login.OnSwitchAccount();
-                    Destroy();
-                }
-            });
+            if (this == null || error != "invalid headers") return;
+            Login.ShowExpiredSession(Destroy);
         });
     }
 
@@ -160,15 +146,8 @@ internal class PlayerInfoView : View<PlayerInfoView>
         levelText.text = level.ToString();
         PlayerController.PlayerLevelUpdate(PlayerController.GetPlayer(), level);
         GameClient.UpdateRoleLevel(PlayerController.GetPlayer().role.roleId, level, (error) => {
-            if(error != "invalid headers") return;
-            UIController.Alert(UIAlertType.Singleton, "提示", "登陆状态失效，请重新登陆", "切换账号", () => {
-                Login login = FindObjectOfType<Login>();
-                if(login != null)
-                {
-                    login.OnSwitchAccount();
-                    Destroy();
-                }
-            });
+            if (this == null || error != "invalid headers") return;
+            Login.ShowExpiredSession(Destroy);
         });
     }
 

@@ -13,10 +13,17 @@ public class PlayerController
 
     public static GameObject SpawnPlayer(Role role)
     {
-        var go = GameObject.Instantiate(Resources.Load("Prefabs/Player")) as GameObject;
-        var playComp = go.GetComponent<Player>();
+        // The Player survives scene changes. Keep one tagged object when choosing a new role.
+        var playComp = GetPlayer();
+        if (playComp == null)
+        {
+            Log.I("[Player] 创建常驻角色对象");
+            playComp = GameObject.Instantiate(Resources.Load<GameObject>("Prefabs/Player")).GetComponent<Player>();
+        }
+        else Log.I("[Player] 切换常驻角色");
         playComp.CreateRole(role);
-        return go;
+        Log.I("[Player] 本地角色已绑定");
+        return playComp.gameObject;
     }
 
     public static void PlayerEnterGame(Player player) {
