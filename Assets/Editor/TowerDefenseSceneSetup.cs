@@ -98,7 +98,7 @@ namespace ComboDemo.TowerDefense.Editor
             cameraObject.tag = "MainCamera";
             var camera = cameraObject.AddComponent<Camera>();
             camera.orthographic = true;
-            camera.orthographicSize = 5.4f;
+            camera.orthographicSize = 8f;
             camera.nearClipPlane = 0.1f;
             camera.farClipPlane = 50f;
             camera.clearFlags = CameraClearFlags.SolidColor;

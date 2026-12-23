@@ -64,7 +64,9 @@ namespace ComboDemo.TowerDefense
             public float Grow;
         }
 
-        private static readonly float[] LaneY = { 2.25f, 0f, -2.25f };
+        private static readonly float[] LaneX = { -2.6f, 0f, 2.6f };
+        private const float EnemyTopY = 5.8f;
+        private const float BaseY = -5f;
         private static readonly Color Accent = new Color(0.18f, 0.68f, 0.95f, 1f);
         private static readonly Color Gold = new Color(1f, 0.77f, 0.25f, 1f);
         private static readonly Color PanelColor = new Color(0.06f, 0.11f, 0.18f, 0.92f);
@@ -132,6 +134,7 @@ namespace ComboDemo.TowerDefense
             worldCamera = Camera.main;
             if (worldCamera == null)
                 worldCamera = FindObjectOfType<Camera>();
+            ConfigurePortraitCamera();
             font = Resources.Load<Font>("Fonts/RoundFonts");
             if (font == null)
                 font = Resources.GetBuiltinResource<Font>("Arial.ttf");
@@ -152,6 +155,30 @@ namespace ComboDemo.TowerDefense
             endPanel = BuildEndPanel();
             endPanel.SetActive(false);
             dirty = true;
+        }
+
+        private void ConfigurePortraitCamera()
+        {
+            worldCamera.orthographicSize = 8f;
+            worldCamera.aspect = 9f / 16f;
+            var targetAspect = 9f / 16f;
+            var screenAspect = Screen.width / (float)Mathf.Max(1, Screen.height);
+            var rect = new Rect(0f, 0f, 1f, 1f);
+            if (screenAspect > targetAspect)
+            {
+                var width = targetAspect / screenAspect;
+                rect.x = (1f - width) * 0.5f;
+                rect.width = width;
+            }
+            else
+            {
+                var height = screenAspect / targetAspect;
+                rect.y = (1f - height) * 0.5f;
+                rect.height = height;
+            }
+            worldCamera.rect = rect;
+            if (Application.isMobilePlatform)
+                Screen.orientation = ScreenOrientation.Portrait;
         }
 
         private void Update()
@@ -208,27 +235,27 @@ namespace ComboDemo.TowerDefense
         private void BuildWorld()
         {
             worldRoot = new GameObject("2D Battle World").transform;
-            var background = WorldSprite("Website Background", LoadSprite("Backgrounds/home"), worldRoot,
+            var background = WorldSprite("Website Background", LoadSprite("Features/feature_01"), worldRoot,
                 Vector3.zero, -100, Color.white);
             FitToCamera(background, 1.03f);
 
             var shade = WorldSprite("Shade", squareSprite, worldRoot, Vector3.zero, -90,
-                new Color(0.02f, 0.07f, 0.12f, 0.38f));
+                new Color(0.02f, 0.07f, 0.12f, 0.42f));
             FitToCamera(shade, 1.1f);
 
             for (var lane = 0; lane < TowerDefenseModel.LaneCount; lane++)
             {
-                var y = LaneY[lane];
-                var laneSprite = WorldSprite("Lane " + lane, squareSprite, worldRoot, new Vector3(0f, y, 0f), -50,
-                    new Color(0.09f, 0.22f, 0.24f, 0.58f));
-                SetSize(laneSprite, 18.4f, 1.82f);
-                var top = WorldSprite("Lane Top", squareSprite, worldRoot, new Vector3(0f, y + 0.91f, 0f), -49,
-                    new Color(0.48f, 0.76f, 0.66f, 0.32f));
-                SetSize(top, 18.4f, 0.035f);
-                var bottom = WorldSprite("Lane Bottom", squareSprite, worldRoot, new Vector3(0f, y - 0.91f, 0f), -49,
+                var x = LaneX[lane];
+                var laneSprite = WorldSprite("Lane " + lane, squareSprite, worldRoot, new Vector3(x, 0.4f, 0f), -50,
+                    new Color(0.07f, 0.19f, 0.23f, 0.55f));
+                SetSize(laneSprite, 2.28f, 11.5f);
+                var left = WorldSprite("Lane Left", squareSprite, worldRoot, new Vector3(x - 1.14f, 0.4f, 0f), -49,
+                    new Color(0.48f, 0.76f, 0.66f, 0.3f));
+                SetSize(left, 0.035f, 11.5f);
+                var right = WorldSprite("Lane Right", squareSprite, worldRoot, new Vector3(x + 1.14f, 0.4f, 0f), -49,
                     new Color(0.02f, 0.06f, 0.09f, 0.55f));
-                SetSize(bottom, 18.4f, 0.05f);
-                BuildPortal(lane, y);
+                SetSize(right, 0.05f, 11.5f);
+                BuildPortal(lane);
             }
 
             BuildBase();
@@ -240,31 +267,32 @@ namespace ComboDemo.TowerDefense
         {
             var baseRoot = new GameObject("Blue Castle").transform;
             baseRoot.SetParent(worldRoot, false);
-            baseRoot.localPosition = new Vector3(-8.25f, 0f, 0f);
-            var foundation = WorldSprite("Foundation", squareSprite, baseRoot, new Vector3(0f, -2.8f, 0f), -10,
+            baseRoot.localPosition = new Vector3(0f, BaseY - 0.35f, 0f);
+            var foundation = WorldSprite("Foundation", squareSprite, baseRoot, new Vector3(0f, -0.55f, 0f), -10,
                 new Color(0.15f, 0.22f, 0.28f, 1f));
-            SetSize(foundation, 2.1f, 0.45f);
-            var keep = WorldSprite("Keep", squareSprite, baseRoot, new Vector3(0f, -0.4f, 0f), -9,
+            SetSize(foundation, 8.3f, 0.45f);
+            var wall = WorldSprite("Wall", squareSprite, baseRoot, new Vector3(0f, 0f, 0f), -9,
                 new Color(0.22f, 0.47f, 0.67f, 1f));
-            SetSize(keep, 1.55f, 4.5f);
-            for (var i = -1; i <= 1; i++)
+            SetSize(wall, 7.8f, 0.85f);
+            for (var i = 0; i < 3; i++)
             {
-                var tower = WorldSprite("Tower", circleSprite, baseRoot, new Vector3(i * 0.68f, 1.95f, 0f), -8,
+                var tower = WorldSprite("Tower", circleSprite, baseRoot, new Vector3(LaneX[i], 0.85f, 0f), -8,
                     new Color(0.3f, 0.65f, 0.86f, 1f));
-                SetSize(tower, 0.7f, 1.25f);
-                var roof = WorldSprite("Roof", ringSprite, baseRoot, new Vector3(i * 0.68f, 2.6f, 0f), -7, Gold);
-                SetSize(roof, 0.42f, 0.42f);
+                SetSize(tower, 1.05f, 1.2f);
+                var roof = WorldSprite("Roof", ringSprite, baseRoot, new Vector3(LaneX[i], 1.5f, 0f), -7, Gold);
+                SetSize(roof, 0.48f, 0.48f);
             }
-            var gate = WorldSprite("Gate", squareSprite, baseRoot, new Vector3(0.65f, -1.25f, 0f), -8,
+            var gate = WorldSprite("Gate", squareSprite, baseRoot, new Vector3(0f, -0.15f, 0f), -8,
                 new Color(0.04f, 0.1f, 0.17f, 1f));
-            SetSize(gate, 0.48f, 1.05f);
+            SetSize(gate, 0.9f, 1.1f);
         }
 
-        private void BuildPortal(int lane, float y)
+        private void BuildPortal(int lane)
         {
-            var portal = WorldSprite("Enemy Portal", ringSprite, worldRoot, new Vector3(8.15f, y, 0f), -20,
+            var portal = WorldSprite("Enemy Portal", ringSprite, worldRoot,
+                new Vector3(LaneX[lane], EnemyTopY + 0.15f, 0f), -20,
                 new Color(0.9f, 0.24f, 0.42f, 0.72f));
-            SetSize(portal, 1.45f, 1.45f);
+            SetSize(portal, 1.55f, 1.55f);
         }
 
         private void BuildPlatform(int slot)
@@ -293,11 +321,13 @@ namespace ComboDemo.TowerDefense
         {
             var canvasObject = new GameObject("HUD", typeof(RectTransform));
             var canvas = canvasObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = worldCamera;
+            canvas.planeDistance = 1f;
             canvas.sortingOrder = 100;
             var scaler = canvasObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1280f, 720f);
+            scaler.referenceResolution = new Vector2(720f, 1280f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
             canvasObject.AddComponent<GraphicRaycaster>();
@@ -308,104 +338,105 @@ namespace ComboDemo.TowerDefense
                 eventObject.AddComponent<StandaloneInputModule>();
             }
 
-            UiRect("Top Bar", canvasObject.transform, new Vector2(0f, 325f), new Vector2(1280f, 70f), PanelColor);
-            UiText("Title", canvasObject.transform, "蔚蓝守卫战", 25, Color.white,
-                new Vector2(-525f, 325f), new Vector2(220f, 48f), TextAnchor.MiddleLeft);
-            goldText = UiText("Gold", canvasObject.transform, "", 22, Gold,
-                new Vector2(-300f, 325f), new Vector2(170f, 48f), TextAnchor.MiddleCenter);
+            UiRect("Top Bar", canvasObject.transform, new Vector2(0f, 565f), new Vector2(720f, 150f), PanelColor);
+            UiText("Title", canvasObject.transform, "蔚蓝守卫战", 27, Color.white,
+                new Vector2(0f, 610f), new Vector2(600f, 40f), TextAnchor.MiddleCenter);
+            goldText = UiText("Gold", canvasObject.transform, "", 21, Gold,
+                new Vector2(-245f, 560f), new Vector2(180f, 42f), TextAnchor.MiddleCenter);
             baseText = UiText("Base", canvasObject.transform, "", 18, Color.white,
-                new Vector2(-70f, 338f), new Vector2(210f, 28f), TextAnchor.MiddleCenter);
-            var baseBar = UiRect("Base Bar", canvasObject.transform, new Vector2(-70f, 311f), new Vector2(200f, 15f),
+                new Vector2(0f, 560f), new Vector2(220f, 42f), TextAnchor.MiddleCenter);
+            timeText = UiText("Time", canvasObject.transform, "", 22, Color.white,
+                new Vector2(245f, 560f), new Vector2(180f, 42f), TextAnchor.MiddleCenter);
+            var baseBar = UiRect("Base Bar", canvasObject.transform, new Vector2(0f, 525f), new Vector2(220f, 16f),
                 new Color(0.16f, 0.19f, 0.24f, 1f));
-            baseFill = UiImage("Base Fill", baseBar, squareSprite, Vector2.zero, new Vector2(196f, 11f),
+            baseFill = UiImage("Base Fill", baseBar, squareSprite, Vector2.zero, new Vector2(216f, 12f),
                 new Color(0.28f, 0.85f, 0.46f, 1f));
             baseFill.type = Image.Type.Filled;
             baseFill.fillMethod = Image.FillMethod.Horizontal;
             baseFill.fillOrigin = 0;
-            timeText = UiText("Time", canvasObject.transform, "", 23, Color.white,
-                new Vector2(160f, 325f), new Vector2(170f, 48f), TextAnchor.MiddleCenter);
-            waveText = UiText("Wave", canvasObject.transform, "", 20, Muted,
-                new Vector2(345f, 325f), new Vector2(170f, 48f), TextAnchor.MiddleCenter);
-            speedButton = UiButton("Speed", canvasObject.transform, "1 倍速", new Vector2(500f, 325f),
-                new Vector2(105f, 46f), new Color(0.2f, 0.34f, 0.46f), OnSpeed);
+            waveText = UiText("Wave", canvasObject.transform, "", 19, Muted,
+                new Vector2(-250f, 520f), new Vector2(180f, 35f), TextAnchor.MiddleCenter);
+            speedButton = UiButton("Speed", canvasObject.transform, "1 倍速", new Vector2(90f, 520f),
+                new Vector2(100f, 42f), new Color(0.2f, 0.34f, 0.46f), OnSpeed);
             speedButtonText = speedButton.GetComponentInChildren<Text>();
-            pauseButton = UiButton("Pause", canvasObject.transform, "暂停", new Vector2(615f, 325f),
-                new Vector2(95f, 46f), new Color(0.2f, 0.34f, 0.46f), OnPause);
+            pauseButton = UiButton("Pause", canvasObject.transform, "暂停", new Vector2(205f, 520f),
+                new Vector2(100f, 42f), new Color(0.2f, 0.34f, 0.46f), OnPause);
             pauseButtonText = pauseButton.GetComponentInChildren<Text>();
-            UiButton("Exit", canvasObject.transform, "退出", new Vector2(720f, 325f),
-                new Vector2(90f, 46f), new Color(0.5f, 0.23f, 0.28f), Close);
+            UiButton("Exit", canvasObject.transform, "退出", new Vector2(315f, 520f),
+                new Vector2(80f, 42f), new Color(0.5f, 0.23f, 0.28f), Close);
 
-            UiRect("Bottom Bar", canvasObject.transform, new Vector2(0f, -292f), new Vector2(1280f, 116f), PanelColor);
-            selectedPortrait = UiImage("Selected Portrait", canvasObject.transform, null, new Vector2(-555f, -292f),
-                new Vector2(86f, 96f), Color.white);
+            UiRect("Bottom Bar", canvasObject.transform, new Vector2(0f, -535f), new Vector2(720f, 210f), PanelColor);
+            selectedPortrait = UiImage("Selected Portrait", canvasObject.transform, null, new Vector2(-285f, -500f),
+                new Vector2(100f, 110f), Color.white);
             selectedPortrait.color = new Color(1f, 1f, 1f, 0.18f);
             selectedNameText = UiText("Selected Name", canvasObject.transform, "点击地图上的英雄", 18, Color.white,
-                new Vector2(-400f, -275f), new Vector2(270f, 34f), TextAnchor.MiddleLeft);
+                new Vector2(-155f, -475f), new Vector2(280f, 35f), TextAnchor.MiddleLeft);
             selectedSkillText = UiText("Selected Skill", canvasObject.transform, "点击空平台可直接召唤", 15, Muted,
-                new Vector2(-400f, -315f), new Vector2(280f, 52f), TextAnchor.UpperLeft);
-            selectedSkillIcon = UiImage("Skill Icon", canvasObject.transform, null, new Vector2(-215f, -292f),
-                new Vector2(100f, 82f), Color.white);
+                new Vector2(-155f, -535f), new Vector2(280f, 90f), TextAnchor.UpperLeft);
+            selectedSkillIcon = UiImage("Skill Icon", canvasObject.transform, null, new Vector2(40f, -500f),
+                new Vector2(110f, 90f), Color.white);
             selectedSkillIcon.color = new Color(1f, 1f, 1f, 0.18f);
-            skillButton = UiButton("Skill", canvasObject.transform, "释放技能", new Vector2(-70f, -292f),
-                new Vector2(140f, 62f), new Color(0.72f, 0.31f, 0.22f), OnSkill);
+            skillButton = UiButton("Skill", canvasObject.transform, "释放技能", new Vector2(-270f, -590f),
+                new Vector2(160f, 60f), new Color(0.72f, 0.31f, 0.22f), OnSkill);
             skillButtonText = skillButton.GetComponentInChildren<Text>();
-            summonButton = UiButton("Summon", canvasObject.transform, "召唤英雄", new Vector2(105f, -292f),
-                new Vector2(155f, 62f), Accent, OnSummon);
+            summonButton = UiButton("Summon", canvasObject.transform, "召唤英雄", new Vector2(-95f, -590f),
+                new Vector2(160f, 60f), Accent, OnSummon);
             summonButtonText = summonButton.GetComponentInChildren<Text>();
-            mergeButton = UiButton("AutoMerge", canvasObject.transform, "自动合成", new Vector2(275f, -292f),
-                new Vector2(150f, 62f), new Color(0.43f, 0.34f, 0.7f), OnAutoMerge);
+            mergeButton = UiButton("AutoMerge", canvasObject.transform, "自动合成", new Vector2(80f, -590f),
+                new Vector2(160f, 60f), new Color(0.43f, 0.34f, 0.7f), OnAutoMerge);
             mergeButtonText = mergeButton.GetComponentInChildren<Text>();
-            sellButton = UiButton("Sell", canvasObject.transform, "出售英雄", new Vector2(440f, -292f),
-                new Vector2(145f, 62f), new Color(0.4f, 0.43f, 0.48f), OnSell);
+            sellButton = UiButton("Sell", canvasObject.transform, "出售英雄", new Vector2(255f, -590f),
+                new Vector2(150f, 60f), new Color(0.4f, 0.43f, 0.48f), OnSell);
             sellButtonText = sellButton.GetComponentInChildren<Text>();
             messageText = UiText("Message", canvasObject.transform, "", 18, Gold,
-                new Vector2(390f, -205f), new Vector2(780f, 42f), TextAnchor.MiddleCenter);
+                new Vector2(0f, -405f), new Vector2(700f, 42f), TextAnchor.MiddleCenter);
         }
 
         private GameObject BuildStartPanel()
         {
-            var overlay = UiRect("Start Panel", transform, Vector2.zero, new Vector2(1280f, 720f),
+            var overlay = UiRect("Start Panel", transform, Vector2.zero, new Vector2(720f, 1280f),
                 new Color(0.02f, 0.04f, 0.08f, 0.88f));
-            var card = UiRect("Card", overlay.transform, new Vector2(0f, 5f), new Vector2(790f, 480f), PanelColor);
-            UiText("Title", card, "蔚蓝守卫战", 42, Color.white, new Vector2(0f, 182f),
-                new Vector2(700f, 66f), TextAnchor.MiddleCenter);
-            UiText("Subtitle", card, "2D 英雄塔防  ·  随机召唤  ·  二合进化", 21, Accent,
-                new Vector2(0f, 132f), new Vector2(700f, 40f), TextAnchor.MiddleCenter);
-            UiText("Pool", card, "本局英雄池", 17, Muted, new Vector2(0f, 88f),
-                new Vector2(700f, 30f), TextAnchor.MiddleCenter);
+            var card = UiRect("Card", overlay.transform, Vector2.zero, new Vector2(640f, 820f), PanelColor);
+            UiText("Title", card, "蔚蓝守卫战", 42, Color.white, new Vector2(0f, 310f),
+                new Vector2(600f, 66f), TextAnchor.MiddleCenter);
+            UiText("Subtitle", card, "竖屏 2D 塔防  ·  随机召唤  ·  二合进化", 21, Accent,
+                new Vector2(0f, 250f), new Vector2(600f, 40f), TextAnchor.MiddleCenter);
+            UiText("Pool", card, "本局英雄池", 17, Muted, new Vector2(0f, 190f),
+                new Vector2(600f, 30f), TextAnchor.MiddleCenter);
 
             for (var i = 0; i < model.BattleHeroes.Count; i++)
             {
-                var x = -315f + i * 90f;
+                var x = -225f + i % 4 * 150f;
+                var y = 90f - i / 4 * 150f;
                 var hero = model.BattleHeroes[i];
-                var portrait = UiImage("Hero " + i, card, HeroPortrait(hero), new Vector2(x, 12f),
-                    new Vector2(72f, 78f), Color.white);
+                var portrait = UiImage("Hero " + i, card, HeroPortrait(hero), new Vector2(x, y),
+                    new Vector2(100f, 105f), Color.white);
                 portrait.preserveAspect = true;
-                UiText("Hero Name " + i, card, hero.Name, 14, Color.white, new Vector2(x, -40f),
-                    new Vector2(86f, 26f), TextAnchor.MiddleCenter);
+                UiText("Hero Name " + i, card, hero.Name, 14, Color.white, new Vector2(x, y - 66f),
+                    new Vector2(130f, 26f), TextAnchor.MiddleCenter);
             }
 
-            UiText("Hint", card, "点平台召唤英雄  ·  同名同星再点一次合成  ·  守住三分钟", 18, Muted,
-                new Vector2(0f, -90f), new Vector2(720f, 40f), TextAnchor.MiddleCenter);
-            UiButton("StartBattle", card, "开始战斗", new Vector2(-130f, -175f), new Vector2(220f, 62f),
+            UiText("Hint", card, "点平台召唤英雄  ·  同名同星再点一次合成\n英雄守在下方，怪物从上方进攻", 18, Muted,
+                new Vector2(0f, -225f), new Vector2(580f, 64f), TextAnchor.MiddleCenter);
+            UiButton("StartBattle", card, "开始战斗", new Vector2(-130f, -320f), new Vector2(220f, 62f),
                 Accent, StartBattle);
-            UiButton("BackToGame", card, "返回游戏", new Vector2(130f, -175f), new Vector2(220f, 62f),
+            UiButton("BackToGame", card, "返回游戏", new Vector2(130f, -320f), new Vector2(220f, 62f),
                 new Color(0.38f, 0.42f, 0.49f), Close);
             return overlay.gameObject;
         }
 
         private GameObject BuildEndPanel()
         {
-            var overlay = UiRect("End Panel", transform, Vector2.zero, new Vector2(1280f, 720f),
+            var overlay = UiRect("End Panel", transform, Vector2.zero, new Vector2(720f, 1280f),
                 new Color(0.02f, 0.04f, 0.08f, 0.86f));
-            var card = UiRect("Card", overlay.transform, Vector2.zero, new Vector2(570f, 350f), PanelColor);
-            endTitle = UiText("End Title", card, "", 43, Color.white, new Vector2(0f, 105f),
-                new Vector2(520f, 70f), TextAnchor.MiddleCenter);
-            endStats = UiText("End Stats", card, "", 22, Muted, new Vector2(0f, 20f),
-                new Vector2(520f, 100f), TextAnchor.MiddleCenter);
-            UiButton("Restart", card, "再守一局", new Vector2(-125f, -110f), new Vector2(210f, 62f),
+            var card = UiRect("Card", overlay.transform, Vector2.zero, new Vector2(600f, 500f), PanelColor);
+            endTitle = UiText("End Title", card, "", 43, Color.white, new Vector2(0f, 140f),
+                new Vector2(540f, 70f), TextAnchor.MiddleCenter);
+            endStats = UiText("End Stats", card, "", 22, Muted, new Vector2(0f, 35f),
+                new Vector2(540f, 100f), TextAnchor.MiddleCenter);
+            UiButton("Restart", card, "再守一局", new Vector2(-130f, -145f), new Vector2(220f, 62f),
                 Accent, Restart);
-            UiButton("EndBack", card, "返回游戏", new Vector2(125f, -110f), new Vector2(210f, 62f),
+            UiButton("EndBack", card, "返回游戏", new Vector2(130f, -145f), new Vector2(220f, 62f),
                 new Color(0.38f, 0.42f, 0.49f), Close);
             return overlay.gameObject;
         }
@@ -626,7 +657,7 @@ namespace ComboDemo.TowerDefense
         private void OnEnemyLeaked(int lane)
         {
             shakeTimer = 0.35f;
-            SpawnParticles(new Vector3(-7.1f, LaneY[lane], 0f), new Color(1f, 0.25f, 0.2f), 16);
+            SpawnParticles(new Vector3(LaneX[lane], BaseY, 0f), new Color(1f, 0.25f, 0.2f), 16);
         }
 
         private void SyncHeroes()
@@ -988,12 +1019,13 @@ namespace ComboDemo.TowerDefense
 
         private Vector3 PlatformPosition(int slot)
         {
-            return new Vector3(-7f + TowerDefenseModel.SlotPosition(slot) * 0.135f, LaneY[TowerDefenseModel.LaneOf(slot)], 0f);
+            return new Vector3(LaneX[TowerDefenseModel.LaneOf(slot)],
+                5f - TowerDefenseModel.SlotPosition(slot) * 0.1f, 0f);
         }
 
         private Vector3 EnemyWorldPosition(EnemyUnit enemy)
         {
-            return new Vector3(-7f + enemy.Position * 0.135f, LaneY[enemy.Lane], 0f);
+            return new Vector3(LaneX[enemy.Lane], EnemyTopY - enemy.Position * 0.103f, 0f);
         }
 
         private SpriteRenderer WorldSprite(string name, Sprite sprite, Transform parent, Vector3 localPosition,
