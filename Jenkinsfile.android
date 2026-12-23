@@ -49,6 +49,14 @@ def setVisibleItemCount() {
     return DISTRO_LIST.size()   
 }
 
+def getComboCredentialsId(String credentialSuffix) {
+    def key = params.GAME_ID
+    if (params.GAME_ID != 'demo' && params.TARGET_ENV == 'dev') {
+        key = "dev-${params.GAME_ID}"
+    }
+    return "combo-${key}.${credentialSuffix}"
+}
+
 def getEndpoint() {
     if (params.UI_MODE == "global" && params.TARGET_ENV == "dev") {
         return "https://nv3fcfg4-8091.inc1.devtunnels.ms"
@@ -79,7 +87,7 @@ pipeline {
     parameters {
         choice(name: 'GAME_ID', choices: ['demo', 'catsnsoup', 'zero', 'jxfs', 'jxrf', 'ggd', 'magicrecipe', 'ab2', 'mori'], description: 'GAME_ID')
         choice(name: 'UI_MODE', choices: ['china', 'global'], description: '国内/海外')
-        choice(name: 'TARGET_ENV', choices: ['dev', 'prod'], description: '选择线上/测试环境(注意：游戏项目只能在 prod 环境下打包)')
+        choice(name: 'TARGET_ENV', choices: ['dev', 'prod'], description: '选择线上/测试环境(游戏项目现已支持在 dev 环境下打包)')
         extendedChoice(
             name: 'DISTRO',
             type: 'PT_MULTI_SELECT',
@@ -169,7 +177,7 @@ pipeline {
             }
             steps {
                 script {
-                    def publishableKeyId = "combo-${params.GAME_ID}.publishable-key"
+                    def publishableKeyId = getComboCredentialsId('publishable-key')
                     withCredentials([
                         string(variable: 'COMBOSDK_PUBLISHABLE_KEY', credentialsId: publishableKeyId)
                     ]) {
@@ -192,7 +200,7 @@ pipeline {
                 script {
                     withAndroidSdk("r30.0.2") {
                         withAndroidNdk("r16b") {
-                            def buildKeyId = "combo-${params.GAME_ID}.build-key"
+                            def buildKeyId = getComboCredentialsId('build-key')
                             withCredentials([string(variable: 'COMBOSDK_BUILD_KEY', credentialsId: buildKeyId)]) {
                                 callUnity commands: "-executeMethod Builder.BuildAndroidDemo"
                             }
@@ -212,7 +220,7 @@ pipeline {
                     sh 'chmod +x ./combo'
                     dir(env.ANDROID_ROOT) {
                         withGradle('6.9.4') {
-                            def credentialsId = "combo-${params.GAME_ID}.build-key"
+                            def credentialsId = getComboCredentialsId('build-key')
                             withCredentials([string(variable: 'COMBOSDK_BUILD_KEY', credentialsId: credentialsId)]) {
                                 writeComboYaml(COMBOSDK_BUILD_KEY)
                             }
