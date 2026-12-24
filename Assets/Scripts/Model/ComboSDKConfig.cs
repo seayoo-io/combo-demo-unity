@@ -53,7 +53,8 @@ public class ComboSDKConfig
             "vivo_ads",
             "huawei_ads",
             "4399_ads",
-            "uc_ads"
+            "uc_ads",
+            "tobid"
         };
         supportAds = domains.Exists(domain => adsDomains.Contains(domain));
     }
